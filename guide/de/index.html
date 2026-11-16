@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BloomDay · So funktioniert BloomDay</title>
+<meta content="Every system in BloomDay explained: tasks, seeds, plants, garden themes, focus mode, the journal, Bloom Board, time capsules, Notion, Obsidian, email, watches, sync and plans." name="description"/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--primary:#4A5D3A;--accent:#2B4A3F;--bg:#F7F4EE;--bg-card:#FFFFFF;--text:#2D3A2E;--text-muted:#6B7D6C;--sage:#8FA882;--sage-light:#C5D4B8;--cream:#FAF8F4;--border:#D6CFBF;--green-deep:#1A2E1A;--shadow:rgba(45,58,46,0.08);--mint:#D4E8C2;--sky:#B8D4E3;--pink:#F5C6D0;--peach:#FDE8D8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.02em}
+img{max-width:100%}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,244,238,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(214,207,191,0.5);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;color:var(--primary);display:flex;align-items:center;gap:0.5rem;text-decoration:none}
+.nav-logo img{width:32px;height:32px;border-radius:8px}
+.nav-links{display:flex;gap:1.8rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:0.85rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta{background:var(--primary);color:white!important;padding:0.5rem 1.2rem;border-radius:100px;font-size:0.8rem!important;font-weight:600!important}
+
+/* HERO */
+.guide-hero{padding:120px 2rem 50px;text-align:center;position:relative;overflow:hidden}
+.guide-hero::before{content:'';position:absolute;top:-10%;left:-10%;width:40%;height:60%;background:radial-gradient(ellipse,rgba(197,212,184,0.3) 0%,transparent 70%);pointer-events:none}
+.guide-hero .badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--sage-light);border-radius:100px;padding:0.35rem 1rem;font-size:0.75rem;font-weight:600;color:var(--primary);margin-bottom:1.5rem}
+.guide-hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;max-width:600px;margin:0 auto 1rem}
+.guide-hero h1 em{font-style:normal;color:var(--primary)}
+.guide-hero p{font-size:0.95rem;color:var(--text-muted);max-width:540px;margin:0 auto}
+
+/* TOC */
+.toc{display:flex;justify-content:center;gap:0.4rem;flex-wrap:wrap;padding:2rem 2rem 3rem;max-width:900px;margin:0 auto}
+.toc a{background:var(--bg-card);border:1px solid var(--border);border-radius:100px;padding:0.45rem 1rem;font-size:0.75rem;font-weight:500;color:var(--text-muted);text-decoration:none;transition:all 0.2s}
+.toc a:hover{background:var(--sage-light);color:var(--primary);border-color:var(--sage)}
+
+/* SECTION */
+.gs{padding:4.5rem 2rem;max-width:960px;margin:0 auto}
+.gs-num{font-size:0.65rem;font-weight:700;letter-spacing:0.15em;color:var(--sage);margin-bottom:0.4rem}
+.gs h2{font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.15;margin-bottom:0.4rem}
+.gs h2 em{font-style:normal;color:var(--primary)}
+.gs>.desc{font-size:0.88rem;color:var(--text-muted);max-width:600px;margin-bottom:2rem;line-height:1.7}
+.divider{max-width:960px;margin:0 auto;border:none;border-top:1px solid var(--border);opacity:0.4}
+
+/* NUMBERED STEPS */
+.num-steps{display:grid;gap:1rem;margin-top:1rem}
+.num-step{display:flex;gap:1rem;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem}
+.num-step .n{width:28px;height:28px;border-radius:50%;background:var(--sage-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0}
+.num-step h4{font-size:0.9rem;margin-bottom:0.15rem}
+.num-step p{font-size:0.8rem;color:var(--text-muted);line-height:1.5}
+.note-box{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+
+/* TABLE */
+.seed-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.82rem}
+.seed-table th{text-align:left;padding:0.6rem 1rem;background:var(--primary);color:white;font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em}
+.seed-table th:first-child{border-radius:8px 0 0 0}
+.seed-table th:last-child{border-radius:0 8px 0 0}
+.seed-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--border);color:var(--text)}
+.seed-table tr:nth-child(even){background:var(--cream)}
+.seed-table .seeds{font-weight:600;color:var(--primary)}
+
+/* MOOD INDICATORS */
+.mood-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin:1rem 0}
+.mood{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:0.75rem 1rem;text-align:center;flex:1;min-width:100px}
+.mood h5{font-size:0.78rem;margin-bottom:0.15rem}
+.mood p{font-size:0.68rem;color:var(--text-muted)}
+
+/* TIER CARDS */
+.tier-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+.tier{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.tier .tag{display:inline-block;font-size:0.65rem;font-weight:700;padding:0.15rem 0.6rem;border-radius:100px;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.06em}
+.tier .tag.free{background:var(--sage-light);color:var(--primary)}
+.tier .tag.bloom{background:var(--peach);color:#8B5E3C}
+.tier .tag.forest{background:#E0D4F5;color:#5B3A8C}
+.tier p{font-size:0.8rem;color:var(--text-muted);line-height:1.5}
+
+/* GARDEN THEMES */
+.themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.theme-card{border-radius:16px;overflow:hidden;box-shadow:0 8px 24px var(--shadow);transition:transform 0.3s}
+.theme-card:hover{transform:translateY(-6px)}
+.theme-card img{width:100%;height:220px;object-fit:cover;display:block}
+.theme-card-body{background:var(--bg-card);padding:1.25rem}
+.theme-card-body h4{font-size:0.95rem;margin-bottom:0.25rem}
+.theme-card-body p{font-size:0.78rem;color:var(--text-muted);line-height:1.5}
+
+/* FOCUS */
+.focus-row{display:grid;grid-template-columns:1.2fr 0.8fr;gap:2rem;align-items:center;margin-top:1.5rem}
+.focus-list{display:flex;flex-direction:column;gap:0.6rem}
+.focus-item{display:flex;align-items:flex-start;gap:0.75rem}
+.focus-dot{width:8px;height:8px;background:var(--sage);border-radius:50%;margin-top:6px;flex-shrink:0}
+.focus-item p{font-size:0.85rem;color:var(--text-muted);line-height:1.55}
+.timer-box{background:var(--green-deep);border-radius:20px;padding:3rem;display:flex;align-items:center;justify-content:center}
+.timer-num{font-family:'Fraunces',serif;font-size:4rem;color:white;font-weight:300;letter-spacing:0.05em}
+
+/* CHALLENGE TABLE */
+.challenge-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.82rem}
+.challenge-table th{text-align:left;padding:0.6rem 1rem;background:var(--sage-light);color:var(--primary);font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em}
+.challenge-table th:first-child{border-radius:8px 0 0 0}
+.challenge-table th:last-child{border-radius:0 8px 0 0}
+.challenge-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--border)}
+
+/* ACHIEVEMENT TABS */
+.ach-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;margin:1rem 0}
+.ach-tab{background:var(--bg-card);border:1px solid var(--border);border-radius:100px;padding:0.4rem 1rem;font-size:0.75rem;font-weight:500;color:var(--text-muted)}
+
+/* TOKEN TABLE */
+.token-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.82rem}
+.token-table th{text-align:left;padding:0.6rem 1rem;background:var(--accent);color:white;font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em}
+.token-table th:first-child{border-radius:8px 0 0 0}
+.token-table th:last-child{border-radius:0 8px 0 0}
+.token-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--border)}
+.token-table .tok{font-weight:600;color:var(--accent)}
+
+/* JOURNAL DUO */
+.duo-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.duo-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform 0.2s}
+.duo-card:hover{transform:translateY(-4px)}
+.duo-card img{width:100%;height:260px;object-fit:cover;object-position:top;display:block}
+.duo-card-body{padding:1.5rem}
+.duo-card-body .tag{display:inline-block;background:var(--sage-light);color:var(--primary);font-size:0.65rem;font-weight:600;padding:0.15rem 0.6rem;border-radius:100px;margin-bottom:0.5rem}
+.duo-card-body h4{font-size:1rem;margin-bottom:0.35rem}
+.duo-card-body p{font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+
+/* WEEKLY REPORT */
+.report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.report-stat{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+.report-num{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:600;color:var(--primary);margin-bottom:0.1rem}
+.report-label{font-size:0.72rem;color:var(--text-muted)}
+
+/* TIPS */
+.tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.5rem}
+.tip{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;transition:transform 0.2s}
+.tip:hover{transform:translateY(-3px)}
+.tip h4{font-size:0.9rem;margin-bottom:0.25rem}
+.tip p{font-size:0.8rem;color:var(--text-muted);line-height:1.55}
+
+/* PHILOSOPHY */
+.philosophy{background:var(--green-deep);border-radius:16px;padding:3rem;text-align:center;margin-top:3rem}
+.philosophy p{font-family:'Fraunces',serif;font-size:1.1rem;color:rgba(255,255,255,0.85);line-height:1.7;max-width:600px;margin:0 auto;font-style:italic}
+
+/* FOOTER */
+.footer{background:var(--accent);color:rgba(255,255,255,0.7);padding:3rem 2rem;margin-top:3rem}
+.footer-inner{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem;color:white;display:flex;align-items:center;gap:0.5rem}
+.footer-logo img{width:28px;height:28px;border-radius:6px}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.8rem;font-weight:500;transition:color 0.2s}
+.footer-links a:hover{color:white}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.35)}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .themes-grid,.tier-row,.tips-grid{grid-template-columns:1fr}
+  .duo-row,.focus-row{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:repeat(2,1fr)}
+  .mood-row{flex-direction:column}
+  .nav-links{gap:0.8rem}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+/* Nov 2026 additions */
+.new-tag{display:inline-block;background:var(--primary);color:#fff;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:100px;margin-left:0.5rem;vertical-align:middle}
+.toc a.new{border-color:var(--sage);color:var(--primary)}
+.sticker-strip{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;justify-content:center;background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin:1.5rem 0}
+.sticker-strip img{height:64px;width:auto;filter:drop-shadow(0 4px 6px rgba(45,58,46,0.12))}
+.mood-mascots{display:grid;grid-template-columns:repeat(8,1fr);gap:0.75rem;margin:1.5rem 0}
+.mood-mascots div{text-align:center;font-size:0.72rem;font-weight:600;color:var(--text-muted)}
+.mood-mascots img{width:100%;max-width:84px;display:block;margin:0 auto 0.35rem}
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.plan{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.plan h4{font-size:1rem;margin-bottom:0.35rem}
+.plan p{font-size:0.78rem;color:var(--text-muted);line-height:1.55}
+.plan.hl{border-color:var(--sage);box-shadow:0 8px 24px var(--shadow)}
+.one-off{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+@media(max-width:768px){.plan-grid,.one-off,.three-col{grid-template-columns:1fr}.mood-mascots{grid-template-columns:repeat(4,1fr)}}
+
+code{font-family:ui-monospace,Menlo,monospace;font-size:0.85em;background:var(--cream);border:1px solid var(--border);border-radius:5px;padding:0.05rem 0.35rem}
+.app-shot{display:block;width:min(320px,80%);margin:1.75rem auto;border-radius:40px;border:8px solid #2B2118;box-shadow:0 30px 60px rgba(45,58,46,0.18)}
+
+@media(max-width:768px){.nav-links>a:not(.nav-cta){display:none!important}.lang{margin-left:0!important}.lang a{display:inline-block!important}}.lang{display:flex;gap:0.15rem;margin-left:0.5rem}.lang a{font-size:0.72rem!important;padding:0.2rem 0.45rem;border-radius:6px;font-weight:600!important;letter-spacing:0.04em}.lang a.on{background:var(--sage-light);color:var(--primary)!important}
+</style>
+<style id="mobile-fix">
+@media(max-width:768px){
+  .nav{padding:0 1rem}
+  .nav-logo{font-size:1.05rem;gap:.4rem;white-space:nowrap;flex-shrink:0}
+  .nav-logo img{width:28px;height:28px}
+  .nav-links{gap:.8rem;flex-shrink:0}
+  .nav-links a{white-space:nowrap;font-size:.8rem}
+  .nav-links a:not(.nav-cta):first-child{display:none}
+  .nav-cta{padding:.45rem .95rem;font-size:.75rem!important;line-height:1.3}
+  .footer-inner{justify-content:center;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:.6rem 1.2rem}
+  footer{padding:2.5rem 1.25rem}
+}
+@media(max-width:360px){
+  .nav-links a[href$="/support"]{display:none}
+}
+</style>
+<style id="lang-css">.lang-dd{position:relative}.lang-dd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:#3D6B4F;background:#E3ECE2;border-radius:100px;padding:.38rem .8rem;user-select:none}.lang-dd summary::-webkit-details-marker{display:none}.lang-dd summary svg{width:14px;height:14px}.lang-dd summary .chev{width:10px;height:10px;transition:transform .2s}.lang-dd[open] summary .chev{transform:rotate(180deg)}.lang-dd ul{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;max-height:70vh;overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #c8eac8;border-radius:16px;box-shadow:0 18px 40px rgba(20,50,30,.16);z-index:300}.lang-dd li a{display:flex;justify-content:space-between;gap:14px;font-size:.9rem!important;font-weight:500!important;padding:9px 12px;border-radius:10px;color:#1a2e1a!important;white-space:nowrap}.lang-dd li a small{font-size:.66rem;letter-spacing:.06em;color:#7a8e7a;font-weight:600}.lang-dd li a:hover{background:#f4faf4}.lang-dd li a.on{background:#2d4a2d;color:#fff!important}.lang-dd li a.on small{color:rgba(255,255,255,.7)}@media(max-width:700px){nav .back-btn{padding:6px 12px!important;font-size:.8rem!important}.lang-dd summary{padding:.34rem .6rem}.links{gap:.55rem!important}}@media(max-width:900px){nav .nav-links{display:flex!important;gap:10px}nav .nav-links>a:not(.back-btn){display:none}}</style><link href="https://bloomdayapp.com/guide/" hreflang="en" rel="alternate"/><link href="https://bloomdayapp.com/guide/tr/" hreflang="tr" rel="alternate"/><link href="https://bloomdayapp.com/guide/es/" hreflang="es" rel="alternate"/><link href="https://bloomdayapp.com/guide/fr/" hreflang="fr" rel="alternate"/><link href="https://bloomdayapp.com/guide/de/" hreflang="de" rel="alternate"/><link href="https://bloomdayapp.com/guide/it/" hreflang="it" rel="alternate"/><link href="https://bloomdayapp.com/guide/pt/" hreflang="pt" rel="alternate"/><link href="https://bloomdayapp.com/guide/ru/" hreflang="ru" rel="alternate"/><link href="https://bloomdayapp.com/guide/ja/" hreflang="ja" rel="alternate"/><link href="https://bloomdayapp.com/guide/ko/" hreflang="ko" rel="alternate"/><link href="https://bloomdayapp.com/guide/zh/" hreflang="zh" rel="alternate"/><link href="https://bloomdayapp.com/guide/zh-tw/" hreflang="zh-TW" rel="alternate"/><link href="https://bloomdayapp.com/guide/th/" hreflang="th" rel="alternate"/><link href="https://bloomdayapp.com/guide/" hreflang="x-default" rel="alternate"/><link href="https://bloomdayapp.com/guide/de/" rel="canonical"/></head>
+<body>
+<nav class="nav">
+<a class="nav-logo" href="/">
+<img alt="BloomDay" src="../images/guide-01.png"/>BloomDay
+  </a>
+<div class="nav-links">
+<a href="/">Startseite</a>
+<a href="/support/de/">Support</a>
+<a href="/press/">Presse</a>
+<a class="nav-cta" href="https://apps.apple.com/tr/app/bloomday-tasks-garden/id6760038056">Kostenlos laden</a>
+<details class="lang-dd"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>DE<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg></summary><ul><li><a href="/guide/" hreflang="en" lang="en">English<small>EN</small></a></li><li><a href="/guide/tr/" hreflang="tr" lang="tr">Türkçe<small>TR</small></a></li><li><a href="/guide/es/" hreflang="es" lang="es">Español<small>ES</small></a></li><li><a href="/guide/fr/" hreflang="fr" lang="fr">Français<small>FR</small></a></li><li><a href="/guide/de/" hreflang="de" lang="de" class="on">Deutsch<small>DE</small></a></li><li><a href="/guide/it/" hreflang="it" lang="it">Italiano<small>IT</small></a></li><li><a href="/guide/pt/" hreflang="pt" lang="pt">Português<small>PT</small></a></li><li><a href="/guide/ru/" hreflang="ru" lang="ru">Русский<small>RU</small></a></li><li><a href="/guide/ja/" hreflang="ja" lang="ja">日本語<small>JA</small></a></li><li><a href="/guide/ko/" hreflang="ko" lang="ko">한국어<small>KO</small></a></li><li><a href="/guide/zh/" hreflang="zh" lang="zh">简体中文<small>ZH</small></a></li><li><a href="/guide/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文<small>ZH-TW</small></a></li><li><a href="/guide/th/" hreflang="th" lang="th">ไทย<small>TH</small></a></li></ul></details>
+</div>
+</nav>
+<section class="guide-hero">
+<div class="badge">Der komplette Guide</div>
+<h1>So funktioniert <em>BloomDay</em></h1>
+<p>Plane deinen Tag, sammle Samen, pflege deinen Garten und führe ein Journal. Jedes System, jede Regel und jede Belohnung der App an einem Ort.</p>
+</section>
+<div class="toc">
+<a href="#s1">Aufgaben</a>
+<a href="#s2">Samen</a>
+<a href="#s3">Pflanzen</a>
+<a href="#s4">Garten</a>
+<a href="#s5">Fokus-Modus</a>
+<a href="#s6">Challenges</a>
+<a href="#s7">Erfolge</a>
+<a href="#s8">Tokens</a>
+<a class="new" href="#s9">Journal</a>
+<a href="#s10">Zeitkapsel</a>
+<a class="new" href="#s11">Bloom Board</a>
+<a href="#s12">Wachstumsreise</a>
+<a class="new" href="#s13">Stimmungen und Widgets</a>
+<a class="new" href="#s14">Notion</a>
+<a class="new" href="#s15">Obsidian</a>
+<a class="new" href="#s16">Per E-Mail hinzufügen</a>
+<a class="new" href="#s17">Uhren</a>
+<a class="new" href="#s18">Mac und Sync</a>
+<a href="#s19">Pläne</a>
+<a href="#s20">Tipps</a>
+</div>
+<!-- 01 TASKS -->
+<section class="gs" id="s1">
+<div class="gs-num">01 · Aufgaben</div>
+<h2>Die Wurzel von <em>allem</em></h2>
+<p class="desc">Jeder Same, den du verdienst, jede Pflanze, die du kaufst, und jede Serie, die du aufbaust, beginnt mit einer erledigten Aufgabe.</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>Aufgabe hinzufügen</h4><p>Tipp sie ein oder tippe auf das Mikrofon und sprich sie. BloomDay hört mit der Spracherkennung deines Telefons zu und erkennt Datum und Uhrzeit im Satz, in allen 13 Sprachen der App. Gib ihr eine Kategorie aus Arbeit, Gesundheit, Zuhause, Lernen, Soziales oder Ich.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Zeitfenster festlegen</h4><p>Gib der Aufgabe eine Startzeit und eine Dauer. Erledigst du sie in diesem Fenster, verdienst du einen Bonus-Samen.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Erinnerung hinzufügen</h4><p>Wähle, wie viele Minuten vor der Aufgabe die Benachrichtigung kommen soll.</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>Notiz hinzufügen</h4><p>Hänge eine kurze Notiz als Kontext an. Sie erscheint kursiv unter dem Aufgabentitel.</p></div></div>
+<div class="num-step"><div class="n">5</div><div><h4>Erledigen</h4><p>Tippe auf den Kreis, um die Aufgabe abzuschließen und 2 Samen zu verdienen. Wische nach links zum Verschieben oder Löschen.</p></div></div>
+</div>
+<div class="note-box">Der Kalender reicht 180 Tage zurück und 365 Tage voraus. Tippe auf einen Tag, um seine Aufgaben zu sehen oder vorauszuplanen. Erledigst du alle Aufgaben des Tages, würdigt BloomDay den Moment mit einer kurzen Abschlussnotiz. Legst du an einem Tag fünfzehn oder mehr Aufgaben an, schaut ein Maskottchen vorbei und fragt, wie es dir geht.</div>
+</section>
+<hr class="divider"/>
+<!-- 02 SEEDS -->
+<section class="gs" id="s2">
+<div class="gs-num">02 · Samen und Wirtschaft</div>
+<h2>Die <em>Währung</em> deines Gartens</h2>
+<p class="desc">Samen entstehen durch stetige Arbeit und gehen an Pflanzen und Deko. Sie sollen sich verdient anfühlen.</p>
+<table class="seed-table fade-in">
+<tr><th>Aktion</th><th>Samen</th><th>Hinweise</th></tr>
+<tr><td>Aufgabe erledigen</td><td class="seeds">+2</td><td>Grundwert. Einmal pro Aufgabe und Tag.</td></tr>
+<tr><td>Im Zeitfenster erledigen</td><td class="seeds">+1</td><td>Bonus on top zu den 2 Basis-Samen.</td></tr>
+<tr><td>Im Fokus-Modus erledigen</td><td class="seeds">+1</td><td>Lässt sich mit dem Zeitfenster-Bonus kombinieren.</td></tr>
+<tr><td>Tägliche Challenge</td><td class="seeds">+3 bis +10</td><td>Eine Challenge pro Tag. Die Belohnung hängt von der Challenge ab.</td></tr>
+<tr><td>Fokus-Sitzung abgeschlossen</td><td class="seeds">+3</td><td>Wenn der Timer bis zum Ende läuft.</td></tr>
+<tr><td>Erfolg freigeschaltet</td><td class="seeds">+5</td><td>Pro Erfolg.</td></tr>
+<tr><td>Pflanze in voller Blüte</td><td class="seeds">+20</td><td>Dazu gibt es einen Resilienz-Token.</td></tr>
+<tr><td>Pflanzenkollektion abgeschlossen</td><td class="seeds">Unterschiedlich</td><td>Dazu ein Abzeichen und ein Dekostück.</td></tr>
+<tr><td>Pflanzenquiz</td><td class="seeds">Unterschiedlich</td><td>Beantworte Fragen zu deinen Pflanzen.</td></tr>
+</table>
+<div class="note-box">Samen verfallen nie. Manche seltenen Eden-Pflanzen kosten 300 bis 400 Samen und die größten Bäume 500, also dauert das Sparen darauf Tage stetiger Arbeit. Diese Spannung ist Absicht.</div>
+</section>
+<hr class="divider"/>
+<!-- 03 PLANTS -->
+<section class="gs" id="s3">
+<div class="gs-num">03 · Pflanzen</div>
+<h2>Arten, Wachstum und <em>volle Blüte</em></h2>
+<p class="desc">Mehr als 200 illustrierte Arten in drei Umgebungen. Pflanzen wachsen durchs Gießen, also kaufst du sie mit erledigten Aufgaben und ziehst sie durchs Gießen groß.</p>
+<img alt="Growth Timeline" class="fade-in" src="../images/guide-02.png" style="width:100%;border-radius:12px;margin-bottom:2rem"/>
+<h3 style="font-size:1.1rem;margin-bottom:0.75rem">Gieß-Stimmungen</h3>
+<div class="mood-row fade-in">
+<div class="mood"><h5>Prächtig</h5><p>Heute gegossen</p></div>
+<div class="mood"><h5>Glücklich</h5><p>1 Tag verpasst</p></div>
+<div class="mood"><h5>Durstig</h5><p>2 Tage verpasst</p></div>
+<div class="mood"><h5>Welkend</h5><p>3 Tage verpasst</p></div>
+<div class="mood"><h5>Kritisch</h5><p>4 oder mehr Tage verpasst</p></div>
+</div>
+<div class="note-box">Pflanzen in BloomDay sterben nie. Auch eine kritische Pflanze erholt sich, sobald du sie wieder gießt. Kostenlose Konten haben ein tägliches Gießbudget, bezahlte Pläne gießen ohne Limit.</div>
+<h3 style="font-size:1.1rem;margin:1.5rem 0 0.75rem">Pflanzenstufen</h3>
+<div class="tier-row fade-in">
+<div class="tier"><span class="tag free">Kostenlos</span><p>Startarten wie Monstera, Bogenhanf, Kugelkaktus und Efeutute.</p></div>
+<div class="tier"><span class="tag bloom">Bloom</span><p>Premium-Sorten wie Calathea, Gummibaum, Friedenslilie und Orchideen.</p></div>
+<div class="tier"><span class="tag forest">Forest und Eden</span><p>Seltene Exemplare, Zwergobstbäume, alte Gemüsesorten und riesige Bäume.</p></div>
+</div>
+<div class="note-box">Jede Pflanze kommt mit echten botanischen Fakten in allen 13 Sprachen der App. Saisonpflanzen erscheinen nur für begrenzte Zeit, und thematische Kollektionen bringen als Einmalkäufe weitere Arten dazu.</div>
+</section>
+<hr class="divider"/>
+<!-- 04 GARDEN -->
+<section class="gs" id="s4">
+<div class="gs-num">04 · Garten</div>
+<h2>Drei Welten, <em>19 Themen</em></h2>
+<p class="desc">Dein Garten spiegelt die Arbeit dahinter. Ordne Pflanzen an, füge Deko hinzu und wechsle zwischen Themen.</p>
+<div class="themes-grid fade-in">
+<div class="theme-card"><img alt="BloomDay interior theme" src="../images/guide-03.webp"/><div class="theme-card-body"><h4>Zimmer</h4><p>Gemütliches Cottage, Zen-Studio, Nordisches Loft, Herrenhaus, Marokkanische Terrasse, Mediterran, Dachbodenversteck.</p></div></div>
+<div class="theme-card"><img alt="Garden" src="../images/guide-04.jpg"/><div class="theme-card-body"><h4>Garten</h4><p>Englischer Garten, Japanischer Garten, Tropischer Garten, Wintergarten, Baumhaus, Picknickwiese.</p></div></div>
+<div class="theme-card"><img alt="Allotment" src="../images/guide-05.jpg"/><div class="theme-card-body"><h4>Schrebergarten</h4><p>Gemüsegarten, Gewächshaus, Dachfarm, Nachtgarten, Dorfhaus, Toskanischer Weinberg.</p></div></div>
+</div>
+<div class="num-steps fade-in" style="margin-top:2rem">
+<div class="num-step"><div class="n">1</div><div><h4>Umgebung wechseln</h4><p>Zimmer für Zimmerpflanzen, Garten für Blumen und Bäume im Freien, Schrebergarten für Gemüse und Kräuter. Jede Umgebung hat ihren eigenen Katalog.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Thema wählen</h4><p>Gemütliches Cottage, Englischer Garten und Gemüsegarten sind kostenlos. Die übrigen öffnen sich mit Bloom, Forest oder Eden.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>In der Gärtnerei kaufen</h4><p>Tippe auf eine Pflanze, um Preis, Stufe, lateinischen Namen und Fakten zu sehen, und gib Samen aus, um sie hinzuzufügen.</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>Deinen Raum gestalten</h4><p>Zieh Pflanzen und mehr als 100 Dekostücke dorthin, wo du willst, ändere ihre Größe und halte lange gedrückt zum Entfernen.</p></div></div>
+<div class="num-step"><div class="n">5</div><div><h4>Deinen Garten teilen</h4><p>Halte deinen Garten mit deinen Statistiken fest und teile das Bild überall hin.</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 05 FOCUS MODE -->
+<section class="gs" id="s5">
+<div class="gs-num">05 · Fokus-Modus</div>
+<h2>Ein ruhiger Raum für <em>konzentriertes Arbeiten</em></h2>
+<p class="desc">Ein Vollbild-Timer mit Umgebungsklang, einer atmenden Pflanze und einer kleinen Belohnung am Ende.</p>
+<div class="focus-row fade-in">
+<div class="focus-list">
+<div class="focus-item"><span class="focus-dot"></span><p>Wähle 25, 45, 60 oder 90 Minuten. Eine atmende Pflanze hält dich bei dir.</p></div>
+<div class="focus-item"><span class="focus-dot"></span><p>Such dir einen von 18 Umgebungsklängen aus, darunter Lofi, Regen, Vögel, Klavier, Tabla, Downbeat, Cumbia, Afrobeat, Schallplatte und eine schnurrende Katze.</p></div>
+<div class="focus-item"><span class="focus-dot"></span><p>Aufgaben, die du während einer Sitzung erledigst, bringen einen Bonus-Samen, und eine abgeschlossene Sitzung bringt +3. Wer früher aufhört, verzichtet auf die Belohnung.</p></div>
+<div class="focus-item"><span class="focus-dot"></span><p>Wenn du gehen willst, fragt BloomDay zuerst nach. Abbrechen bringt dich zurück zum Timer.</p></div>
+</div>
+<div class="timer-box"><span class="timer-num">25:00</span></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 06 CHALLENGES -->
+<section class="gs" id="s6">
+<div class="gs-num">06 · Tägliche Challenges</div>
+<h2>Jeden Tag <em>ein neues Ziel</em></h2>
+<p class="desc">Jeden Morgen wählt BloomDay eine Challenge für den Tag. Schaffst du sie, wird die Karte grün und die Samen kommen sofort.</p>
+<table class="challenge-table fade-in">
+<tr><th>Challenge</th><th>Bedingung</th></tr>
+<tr><td>Doppelt hält besser</td><td>2 Aufgaben erledigen.</td></tr>
+<tr><td>Dreifach wachsen</td><td>3 Aufgaben erledigen.</td></tr>
+<tr><td>Produktiver Tag</td><td>5 Aufgaben erledigen.</td></tr>
+<tr><td>Tabula rasa</td><td>Alle für heute geplanten Aufgaben erledigen.</td></tr>
+<tr><td>Frühaufsteher</td><td>Eine Aufgabe vor Mittag erledigen.</td></tr>
+<tr><td>Morgenritual</td><td>Eine Aufgabe vor 10 Uhr erledigen.</td></tr>
+<tr><td>Auf die Minute</td><td>Eine Aufgabe mit Uhrzeit erledigen.</td></tr>
+<tr><td>Vorausplaner</td><td>Einer heutigen Aufgabe eine Uhrzeit geben.</td></tr>
+<tr><td>Gießtag und Grüner Daumen</td><td>Eine Pflanze gießen.</td></tr>
+<tr><td>Achtsames Gärtnern</td><td>Eine Aufgabe erledigen und eine Pflanze gießen.</td></tr>
+<tr><td>Flamme halten</td><td>Eine Serie von 3 Tagen erreichen.</td></tr>
+</table>
+</section>
+<hr class="divider"/>
+<!-- 07 ACHIEVEMENTS -->
+<section class="gs" id="s7">
+<div class="gs-num">07 · Erfolge</div>
+<h2>Meilensteine, die <em>dich feiern</em></h2>
+<p class="desc">Insgesamt 58 Abzeichen, nämlich 48 Erfolge in sechs Kategorien und 10 Pflanzenkollektionen. Jeder Erfolg bringt +5 Samen, sobald er freigeschaltet wird.</p>
+<div class="ach-tabs fade-in">
+<span class="ach-tab">Aufgaben</span><span class="ach-tab">Serien</span><span class="ach-tab">Garten</span><span class="ach-tab">Gießen</span><span class="ach-tab">Samen</span><span class="ach-tab">Besonderes</span><span class="ach-tab">Kollektionen</span>
+</div>
+<div class="note-box">Erfolge decken Momente ab wie deine erste Aufgabe, eine Serie von 30 Tagen, zehn gesammelte Pflanzen oder deine erste Fokus-Sitzung. Bei Kollektionen ziehst du eine thematische Pflanzengruppe heran, und eine abgeschlossene Kollektion bringt dir Samen, ein Abzeichen und ein Dekostück für deinen Garten.</div>
+</section>
+<hr class="divider"/>
+<!-- 08 TOKENS -->
+<section class="gs" id="s8">
+<div class="gs-num">08 · Resilienz-Tokens</div>
+<h2>Verdient, <em>nie gekauft</em></h2>
+<p class="desc">Resilienz-Tokens sind das Seltenste in BloomDay. Mit Geld sind sie nicht zu haben. Du kannst bis zu 10 gleichzeitig halten.</p>
+<table class="token-table fade-in">
+<tr><th>Meilenstein</th><th>Tokens</th></tr>
+<tr><td>Serie von 7 Tagen</td><td class="tok">+1</td></tr>
+<tr><td>Serie von 14 Tagen</td><td class="tok">+1</td></tr>
+<tr><td>Serie von 30 Tagen</td><td class="tok">+1</td></tr>
+<tr><td>Serie von 100 Tagen</td><td class="tok">+1</td></tr>
+<tr><td>Eine Pflanze blüht voll auf</td><td class="tok">+1</td></tr>
+</table>
+<div class="note-box">Reißt eine Serie ab, bietet BloomDay an, sie mit einem Token wiederherzustellen. Pflanzen brauchen keine Tokens, denn ein bisschen Wasser reicht immer, um sie zurückzuholen.</div>
+</section>
+<hr class="divider"/>
+<!-- 09 JOURNAL -->
+<section class="gs" id="s9">
+<div class="gs-num">09 · Journal <span class="new-tag">Neu</span></div>
+<h2>Seiten, die <em>du selbst gestaltest</em></h2>
+<p class="desc">Dein Garten hat ein Notizbuch. Schreib über deinen Tag auf einer leeren Seite oder einer Vorlage und gestalte sie dann mit Ton-Stickern, Washi-Tape und Filzstifttext.</p>
+<div class="sticker-strip fade-in"><img alt="" src="../images/guide-06.webp"/><img alt="" src="../images/guide-07.webp"/><img alt="" src="../images/guide-08.webp"/><img alt="" src="../images/guide-09.webp"/><img alt="" src="../images/guide-10.webp"/><img alt="" src="../images/guide-11.webp"/><img alt="" src="../images/guide-12.webp"/><img alt="" src="../images/guide-13.webp"/><img alt="" src="../images/guide-14.webp"/><img alt="" src="../images/guide-15.webp"/></div>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>Eine Seite beginnen</h4><p>Wähle eine leere Seite oder eine fertige Vorlage für Tag, Woche, Monat oder Gewohnheiten. Tippe auf die Frage des Tages, um eine Seite mit dieser Frage als Titel zu öffnen.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Schreiben</h4><p>Füge Titel, Notizen und Text im Stempelstil hinzu. Sprich statt zu tippen, wenn du magst. Verknüpfe die Seite mit einer Pflanze und wähle dein Papier.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Gestalten</h4><p>Mehr als 250 Ton-Sticker in 18 Sets mit Washi-Tapes, Tages- und Monatsköpfen, Daten, Zahlen, Sprechblasen, Wetter, Tierchen, Leckereien, Registern, Gewohnheiten und Kritzeleien. Stempel und Abzeichen schalten sich mit deinem Fortschritt frei, und das Stimmungs-Maskottchen des Tages ist immer da, bereit zum Aufkleben.</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>Aufbewahren und teilen</h4><p>Gespeicherte Seiten öffnen sich zum Ändern wieder im selben Editor. Pinne Lieblingsstücke an dein Bloom Board oder exportiere Seiten als PDF.</p></div></div>
+</div>
+<img alt="Choosing a journal page in BloomDay" class="app-shot fade-in" src="../images/guide-16.webp"/>
+<div class="note-box">Kostenlose Konten behalten 3 Journal-Seiten und nutzen 15 Sticker. Bloom, Forest und Eden öffnen mehr Sticker-Sets und unbegrenzt viele Seiten. Das Journal Kit ist ein Einmalkauf, der alle Sticker für immer freischaltet. Fertige Vorlagensets bleiben den Plänen vorbehalten.</div>
+</section>
+<hr class="divider"/>
+<!-- 10 TIME CAPSULE -->
+<section class="gs" id="s10">
+<div class="gs-num">10 · Zeitkapsel</div>
+<h2>Briefe an <em>dein zukünftiges Ich</em></h2>
+<p class="desc">Wähle eine Pflanze und schreib einen Brief an die Person, die du sein wirst, wenn sie blüht.</p>
+<div class="duo-row fade-in">
+<div class="duo-card"><img alt="Time Capsule" src="../images/guide-17.jpg"/><div class="duo-card-body"><span class="tag">Zeitkapsel</span><h4>Versiegelt bis zur vollen Blüte</h4><p>Die Kapsel bleibt geschlossen, solange die Pflanze wächst. Blüht sie voll auf, öffnet sich der Brief von allein.</p></div></div>
+<div class="duo-card"><img alt="Sealed time capsule" src="../images/guide-18.webp"/><div class="duo-card-body"><span class="tag">Geduld</span><h4>Nichts kann sie beschleunigen</h4><p>Eine Kapsel lässt sich nicht kaufen, überspringen oder früher öffnen. Versiegle eine für eine langsam wachsende Pflanze, und du hast vergessen, was du geschrieben hast, wenn sie blüht.</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 11 BLOOM BOARD -->
+<section class="gs" id="s11">
+<div class="gs-num">11 · Bloom Board <span class="new-tag">Neu</span></div>
+<h2>Pinne das Leben an, <em>das du aufbaust</em></h2>
+<p class="desc">Ein Vision Board aus Ton-Pins mit Zielen, Orten, Routinen und kleinen Wohlfühlmomenten. Ordne sie auf dem Board an und teile es dann als Bild.</p>
+<div class="sticker-strip fade-in"><img alt="" src="../images/guide-19.webp" style="height:84px"/><img alt="" src="../images/guide-20.webp" style="height:84px"/><img alt="" src="../images/guide-21.webp" style="height:84px"/><img alt="" src="../images/guide-22.webp" style="height:84px"/><img alt="" src="../images/guide-23.webp" style="height:84px"/><img alt="" src="../images/guide-24.webp" style="height:84px"/><img alt="" src="../images/guide-25.webp" style="height:84px"/><img alt="" src="../images/guide-26.webp" style="height:84px"/></div>
+<img alt="A Bloom Board in BloomDay" class="app-shot fade-in" src="../images/guide-27.webp"/>
+<div class="note-box">Kostenlose Konten bekommen ein echtes Board mit einem Starterset an Pins, je eines für jedes Alltagsthema. Pläne schalten die ganze Kollektion frei. Dein Board kann auch als Widget auf deinem Home-Bildschirm leben.</div>
+</section>
+<hr class="divider"/>
+<!-- 12 GROWTH JOURNEY -->
+<section class="gs" id="s12">
+<div class="gs-num">12 · Wachstumsreise</div>
+<h2>Sieben Tage, <em>klar gesehen</em></h2>
+<p class="desc">Jede Woche fasst BloomDay deinen Fortschritt zusammen, und die Überschrift ändert sich mit deiner tatsächlichen Erledigungsquote. Jeder Monat bekommt eine eigene Karte zum Behalten, und das Jahr bekommt einen eigenen Rückblick.</p>
+<div class="report-grid fade-in">
+<div class="report-stat"><div class="report-num">10/11</div><div class="report-label">Erledigte Aufgaben</div></div>
+<div class="report-stat"><div class="report-num">7</div><div class="report-label">Tage in Folge</div></div>
+<div class="report-stat"><div class="report-num">+45</div><div class="report-label">Verdiente Samen</div></div>
+<div class="report-stat"><div class="report-num">2</div><div class="report-label">Gezogene Pflanzen</div></div>
+</div>
+<div class="note-box">Die Zeitleiste der Reise listet deine perfekten Tage, neuen Pflanzen und freigeschalteten Themen der Reihe nach auf. Wochen- und Monatskarten lassen sich als Bilder teilen.</div>
+</section>
+<hr class="divider"/>
+<!-- 13 MOODS & WIDGETS -->
+<section class="gs" id="s13">
+<div class="gs-num">13 · Stimmungs-Maskottchen und Widgets <span class="new-tag">Neu</span></div>
+<h2>Wie geht es dir <em>heute?</em></h2>
+<p class="desc">Tippe auf deine Profilkarte und wähle das Maskottchen, das zu deinem Tag passt. Es wird bis morgen dein Profilbild und erscheint als Sticker im Journal.</p>
+<div class="mood-mascots fade-in"><div><img alt="Panisch" src="../images/guide-28.webp"/>Panisch</div><div><img alt="Überfordert" src="../images/guide-29.webp"/>Überfordert</div><div><img alt="Benommen" src="../images/guide-30.webp"/>Benommen</div><div><img alt="Ruhig" src="../images/guide-31.webp"/>Ruhig</div><div><img alt="Wachsam" src="../images/guide-32.webp"/>Wachsam</div><div><img alt="Neutral" src="../images/guide-33.webp"/>Neutral</div><div><img alt="Glücklich" src="../images/guide-34.webp"/>Glücklich</div><div><img alt="Traurig" src="../images/guide-35.webp"/>Traurig</div></div>
+<div class="note-box">Deine Stimmung bleibt auf deinem Telefon. Sie wird nie an die Analyse gesendet, nie gesichert und nie synchronisiert. Alle Maskottchen sind kostenlos.</div>
+<h3 style="font-size:1.1rem;margin:1.75rem 0 0.75rem">Widgets für den Home-Bildschirm</h3>
+<div class="three-col fade-in">
+<div class="tip"><h4>Serie</h4><p>Deine aktuelle und deine beste Serie auf einen Blick.</p></div>
+<div class="tip"><h4>Garten</h4><p>Deine Pflanzen und was du gesammelt hast.</p></div>
+<div class="tip"><h4>Bloom Board</h4><p>Die Pins, die du ausgewählt hast, direkt auf dem Home-Bildschirm.</p></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 14 NOTION & REPEATS -->
+<section class="gs" id="s14">
+<div class="gs-num">14 · Notion und wiederkehrende Aufgaben <span class="new-tag">Neu</span></div>
+<h2>Bring dein <em>eigenes System</em> mit</h2>
+<p class="desc">BloomDay verbindet sich mit Notion und Obsidian. Mit Notion wählst du eine Aufgabendatenbank, und deine Notion-Aufgaben erscheinen in BloomDay. Erledigst du eine hier, wird sie auch in Notion abgehakt, und dein Garten wächst daran.</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>Notion verbinden</h4><p>Öffne die Einstellungen, such unter Integrationen nach Notion, melde dich an und wähle die Datenbank zum Synchronisieren.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>An beiden Orten arbeiten</h4><p>Erledigungen laufen in beide Richtungen. Du kannst die Verbindung jederzeit auf demselben Bildschirm trennen.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Wiederholung festlegen</h4><p>Einmal, Täglich, Wochentags, Wöchentlich, Alle 2 Wochen, Monatlich oder genaue Termine, die du im Kalender wählst. Jeder Tag zählt seine Erledigung einzeln.</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>Wiederholung beenden</h4><p>Wische eine wiederkehrende Aufgabe nach links und tippe auf Beenden. Sie wird zu einer einmaligen Aufgabe, und ihre Erinnerung wird gelöscht.</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 15 OBSIDIAN -->
+<section class="gs" id="s15">
+<div class="gs-num">15 · Obsidian <span class="new-tag">Neu</span></div>
+<h2>Dein Vault, <em>im Garten</em></h2>
+<p class="desc">BloomDay liest die Checkboxen in deinem Obsidian-Vault und macht daraus Aufgaben. Online ist nichts einzurichten, und deine Notizen bleiben, wo sie sind.</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>Vault wählen</h4><p>Öffne die Einstellungen, such unter Integrationen nach Obsidian und tippe, um den Ordner deines Vaults zu wählen. Liegt dein Vault in iCloud Drive, schau dort im Obsidian-Ordner nach.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Aufgaben wie gewohnt schreiben</h4><p>Jede Zeile, die in deinen Notizen als <code>- [ ] Aufgabe</code> steht, erscheint in der heutigen Liste.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Überall erledigen</h4><p>Erledige die Aufgabe in BloomDay, und das Kästchen wird auch in deiner Notiz abgehakt, während dein Garten daran wächst.</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>Neue Aufgaben finden ein Zuhause</h4><p>Aufgaben, die du in BloomDay anlegst, werden in eine Notiz namens BloomDay ganz oben in deinem Vault geschrieben.</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 16 EMAIL & EXTENSIONS -->
+<section class="gs" id="s16">
+<div class="gs-num">16 · Aufgaben per E-Mail und Teilen <span class="new-tag">Neu</span></div>
+<h2>Schick sie <em>an deinen Garten</em></h2>
+<p class="desc">Aufgaben müssen nicht in der App beginnen. Schick sie per E-Mail, teile sie aus einer anderen App oder speichere eine Seite aus deinem Browser, und sie landen in BloomDay.</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>Deine Adresse finden</h4><p>Öffne die Einstellungen, dann Integrationen, dann Aufgaben per E-Mail hinzufügen. Du bekommst eine persönliche Adresse, die auf @bloomdayapp.com endet. Behalte sie für dich, denn alles, was daran gesendet wird, wird zur Aufgabe.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Eine Mail schreiben oder weiterleiten</h4><p>Der Betreff wird zur Aufgabe und die erste Zeile der Mail zu ihrer Notiz. Schreib einen Tag oder eine Uhrzeit in den Betreff, etwa „Zahnarzt anrufen morgen um 10“, und BloomDay stellt es für dich ein, in allen 13 Sprachen der App.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Aus jeder App teilen</h4><p>Tippe auf iPhone, iPad und Mac auf Teilen und wähle BloomDay. Ein geteilter Link wird zu einer Aufgabe, die mit „Ansehen:“ beginnt, und der Link bleibt als Notiz erhalten. Auf dem Mac schaltest du es einmal in den Systemeinstellungen unter Erweiterungen, dann Teilen, ein.</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>Aus Safari speichern</h4><p>Schalte die BloomDay-Erweiterung in Safari ein und tippe auf jeder Seite auf ihr Symbol. Bearbeite Aufgabe und Notiz und tippe auf An meinen Garten senden. Eine Chrome-Erweiterung ist unterwegs.</p></div></div>
+</div>
+<div class="note-box">Aufgaben, die gesendet wurden, während die App geschlossen war, warten beim nächsten Öffnen von BloomDay auf dich.</div>
+</section>
+<hr class="divider"/>
+<!-- 17 WATCHES -->
+<section class="gs" id="s17">
+<div class="gs-num">17 · Apple Watch und Wear OS <span class="new-tag">Neu</span></div>
+<h2>Heute, <em>am Handgelenk</em></h2>
+<p class="desc">Ein kleines BloomDay für deine Uhr. Es zeigt, was heute zählt, und lässt dich eine Aufgabe hinzufügen, ohne zum Telefon zu greifen.</p>
+<div class="three-col fade-in">
+<div class="tip"><h4>Heute</h4><p>Deine Aufgaben für den Tag mit einem Fortschrittsring. Tippe auf eine Aufgabe, um sie zu erledigen.</p></div>
+<div class="tip"><h4>Morgen</h4><p>Ein ruhiger Blick auf das, was als Nächstes kommt.</p></div>
+<div class="tip"><h4>Serie</h4><p>Deine aktuelle Serie und die Tage dieser Woche.</p></div>
+</div>
+<div class="num-steps fade-in" style="margin-top:1.5rem">
+<div class="num-step"><div class="n">1</div><div><h4>Per Sprache hinzufügen</h4><p>Tippe auf die Plus-Taste und sprich oder tipp. Nenne einen Tag oder eine Uhrzeit, und dein Telefon stellt sie ein.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Apple Watch</h4><p>Installiere BloomDay auf deinem iPhone, und die Uhr-App ist in der Watch-App bereit. Füge die BloomDay-Komplikation deinem Zifferblatt hinzu, um deinen Tag auf einen Blick zu sehen.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Wear OS</h4><p>Dieselben Bildschirme auf Android-Uhren. Installiere BloomDay auf deinem Android-Telefon, und die Uhr-App kommt über Google Play gleich mit.</p></div></div>
+</div>
+<div class="note-box">Deine Uhr bekommt ihre Aufgaben von deinem Telefon, also öffne BloomDay nach der Installation mindestens einmal auf dem Telefon. Aufgaben, die du auf der Uhr hinzufügst, werden beim nächsten Öffnen von BloomDay auf deinem Telefon gespeichert.</div>
+</section>
+<hr class="divider"/>
+<!-- 18 MAC & SYNC -->
+<section class="gs" id="s18">
+<div class="gs-num">18 · Mac, iPad und Sync <span class="new-tag">Neu</span></div>
+<h2>Ein Garten, <em>jeder Bildschirm</em></h2>
+<p class="desc">BloomDay läuft auf iPhone, iPad, Mac und Android. Melde dich mit demselben Konto an, und alles folgt dir.</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>Anmelden</h4><p>Nutze Apple, Google oder E-Mail. Deine Aufgaben, Journal-Seiten, dein Garten und dein Fortschritt werden zwischen deinen Geräten synchronisiert.</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Jetzt synchronisieren</h4><p>BloomDay synchronisiert von selbst. Öffne die Einstellungen, dann Sync, um zu sehen, wann es zuletzt lief, oder um sofort zu synchronisieren.</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Auf dem Mac arbeiten</h4><p>Plane Aufgaben und bearbeite dein Journal auf großen, bequemen Bildschirmen. Die Mac-App hat keine Werbung.</p></div></div>
+</div>
+<div class="note-box">Fotos, die du zu Journal-Seiten hinzufügst, bleiben vorerst auf dem Gerät, auf dem du sie hinzugefügt hast. Der Gastmodus hält alles auf einem Gerät, bis du dich anmeldest.</div>
+</section>
+<hr class="divider"/>
+<!-- 19 PLANS -->
+<section class="gs" id="s19">
+<div class="gs-num">19 · Pläne</div>
+<h2>Kostenlos zum Start, <em>zum Wachsen deins</em></h2>
+<p class="desc">BloomDay ist kostenlos mit gelegentlicher Werbung. Bezahlte Pläne entfernen die Werbung und öffnen mehr vom Garten und vom Journal.</p>
+<div class="plan-grid fade-in">
+<div class="plan"><h4>Kostenlos</h4><p>Aufgaben, Samen, Startpflanzen, drei kostenlose Themen, Fokus-Modus, 3 Journal-Seiten, Starter-Sticker und Bloom-Board-Pins.</p></div>
+<div class="plan"><h4>Bloom</h4><p>Ohne Werbung, unbegrenztes Gießen, Premium-Pflanzen und -Themen, mehr Sticker-Sets und unbegrenzt viele Journal-Seiten.</p></div>
+<div class="plan"><h4>Forest</h4><p>Alles aus Bloom, dazu seltene Pflanzen, mehr Themen und mehr Sticker-Sets.</p></div>
+<div class="plan hl"><h4>Eden</h4><p>Alles, was BloomDay bietet. Auch als einmaliger Lifetime-Kauf erhältlich.</p></div>
+</div>
+<h3 style="font-size:1.1rem;margin:1.75rem 0 0.75rem">Einmalkäufe</h3>
+<div class="one-off fade-in">
+<div class="tip"><h4>Kollektionen</h4><p>Thematische Pakete wie Seltene Zimmerpflanzen, Japanischer Garten, Obstgarten, Gemüsegarten mit alten Sorten, Kräutergarten, Winter, Herbst und Terrarium. Jedes öffnet für deine Samen neue Szenen, Pflanzen oder Deko.</p></div>
+<div class="tip"><h4>Alle Kollektionen</h4><p>Alle Kollektionen in einem Kauf, günstiger als einzeln.</p></div>
+<div class="tip"><h4>Journal Kit</h4><p>Jeder Journal-Sticker, jetzt und in künftigen regulären Sets, für immer.</p></div>
+</div>
+<div class="note-box">Eden- und Lifetime-Besitzer haben schon alle Kollektionen und das Journal Kit. Käufe lassen sich auf einem neuen Telefon im Planbildschirm wiederherstellen.</div>
+</section>
+<hr class="divider"/>
+<!-- 20 TIPS -->
+<section class="gs" id="s20">
+<div class="gs-num">20 · Tipps</div>
+<h2>Das Beste aus <em>deinem Garten</em> holen</h2>
+<p class="desc">Praktische Hinweise, um Gewohnheiten aufzubauen und deinen Garten in einem Tempo wachsen zu lassen, das du halten kannst.</p>
+<div class="tips-grid fade-in">
+<div class="tip"><h4>Gieß jeden Tag</h4><p>Wachstum kommt vom Gießen. Öffne die App, gieß eine Pflanze, und der Rest ergibt sich.</p></div>
+<div class="tip"><h4>Nutz den Fokus-Modus für die harten Brocken</h4><p>Aufgaben, die du in einer Sitzung erledigst, bringen einen Bonus-Samen, und die Sitzung selbst legt drei weitere drauf.</p></div>
+<div class="tip"><h4>Spar für seltene Pflanzen</h4><p>Forest- und Eden-Pflanzen kosten Hunderte Samen. Das Sparen darauf soll sich verdient anfühlen.</p></div>
+<div class="tip"><h4>Schütz deine Serie</h4><p>Eine erledigte Aufgabe hält eine Serie am Leben. Mach an ruhigen Tagen die kleinste.</p></div>
+<div class="tip"><h4>Sprich deine Aufgaben</h4><p>Sag „Mama morgen um 18 Uhr anrufen“, und BloomDay trägt Tag und Uhrzeit für dich ein. Das klappt auch von der Uhr aus.</p></div>
+<div class="tip"><h4>Schließ den Tag auf Papier ab</h4><p>Eine kurze Journal-Seite am Abend reicht. Ein Sticker und drei Zeilen zählen trotzdem.</p></div>
+</div>
+<div class="philosophy fade-in">
+<p>Jede Belohnung soll die Folge echter Arbeit sein, keine Abkürzung drum herum. Wachstum ist leise. Es passiert eine Aufgabe, einen Tag, ein Blatt nach dem anderen.</p>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-inner">
+<div><div class="footer-logo"><img alt="BloomDay" src="../images/guide-01.png"/>BloomDay</div></div>
+<div class="footer-links">
+<a href="/">Startseite</a>
+<a href="https://bloomdayapp.com/privacy">Datenschutz</a>
+<a href="/support/de/">Support</a>
+<a href="/press/">Presse</a>
+<a href="https://instagram.com/bloomday.app">Instagram</a>
+<a href="mailto:bloomday.app@icloud.com">Kontakt</a>
+</div>
+<div class="footer-copy">BloomDay 2026. Alle Rechte vorbehalten.</div>
+</div>
+</footer>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+<script>(function(){try{localStorage.setItem('bloomday_lang',document.documentElement.lang)}catch(e){}document.addEventListener('click',function(e){document.querySelectorAll('.lang-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});document.querySelectorAll('.lang-dd li a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('bloomday_lang',a.getAttribute('hreflang'))}catch(e){}})});if(!document.referrer||document.referrer.indexOf(location.host)<0){try{if(!sessionStorage.getItem('bd_langredir')){sessionStorage.setItem('bd_langredir','1');}}catch(e){}}})();</script></body>
+</html>

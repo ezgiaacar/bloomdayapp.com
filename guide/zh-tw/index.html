@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BloomDay · BloomDay 是怎麼運轉的</title>
+<meta content="Every system in BloomDay explained: tasks, seeds, plants, garden themes, focus mode, the journal, Bloom Board, time capsules, Notion, Obsidian, email, watches, sync and plans." name="description"/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--primary:#4A5D3A;--accent:#2B4A3F;--bg:#F7F4EE;--bg-card:#FFFFFF;--text:#2D3A2E;--text-muted:#6B7D6C;--sage:#8FA882;--sage-light:#C5D4B8;--cream:#FAF8F4;--border:#D6CFBF;--green-deep:#1A2E1A;--shadow:rgba(45,58,46,0.08);--mint:#D4E8C2;--sky:#B8D4E3;--pink:#F5C6D0;--peach:#FDE8D8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.02em}
+img{max-width:100%}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,244,238,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(214,207,191,0.5);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;color:var(--primary);display:flex;align-items:center;gap:0.5rem;text-decoration:none}
+.nav-logo img{width:32px;height:32px;border-radius:8px}
+.nav-links{display:flex;gap:1.8rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:0.85rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta{background:var(--primary);color:white!important;padding:0.5rem 1.2rem;border-radius:100px;font-size:0.8rem!important;font-weight:600!important}
+
+/* HERO */
+.guide-hero{padding:120px 2rem 50px;text-align:center;position:relative;overflow:hidden}
+.guide-hero::before{content:'';position:absolute;top:-10%;left:-10%;width:40%;height:60%;background:radial-gradient(ellipse,rgba(197,212,184,0.3) 0%,transparent 70%);pointer-events:none}
+.guide-hero .badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--sage-light);border-radius:100px;padding:0.35rem 1rem;font-size:0.75rem;font-weight:600;color:var(--primary);margin-bottom:1.5rem}
+.guide-hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;max-width:600px;margin:0 auto 1rem}
+.guide-hero h1 em{font-style:normal;color:var(--primary)}
+.guide-hero p{font-size:0.95rem;color:var(--text-muted);max-width:540px;margin:0 auto}
+
+/* TOC */
+.toc{display:flex;justify-content:center;gap:0.4rem;flex-wrap:wrap;padding:2rem 2rem 3rem;max-width:900px;margin:0 auto}
+.toc a{background:var(--bg-card);border:1px solid var(--border);border-radius:100px;padding:0.45rem 1rem;font-size:0.75rem;font-weight:500;color:var(--text-muted);text-decoration:none;transition:all 0.2s}
+.toc a:hover{background:var(--sage-light);color:var(--primary);border-color:var(--sage)}
+
+/* SECTION */
+.gs{padding:4.5rem 2rem;max-width:960px;margin:0 auto}
+.gs-num{font-size:0.65rem;font-weight:700;letter-spacing:0.15em;color:var(--sage);margin-bottom:0.4rem}
+.gs h2{font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.15;margin-bottom:0.4rem}
+.gs h2 em{font-style:normal;color:var(--primary)}
+.gs>.desc{font-size:0.88rem;color:var(--text-muted);max-width:600px;margin-bottom:2rem;line-height:1.7}
+.divider{max-width:960px;margin:0 auto;border:none;border-top:1px solid var(--border);opacity:0.4}
+
+/* NUMBERED STEPS */
+.num-steps{display:grid;gap:1rem;margin-top:1rem}
+.num-step{display:flex;gap:1rem;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem}
+.num-step .n{width:28px;height:28px;border-radius:50%;background:var(--sage-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0}
+.num-step h4{font-size:0.9rem;margin-bottom:0.15rem}
+.num-step p{font-size:0.8rem;color:var(--text-muted);line-height:1.5}
+.note-box{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;margin-top:1rem;font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+
+/* TABLE */
+.seed-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.82rem}
+.seed-table th{text-align:left;padding:0.6rem 1rem;background:var(--primary);color:white;font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em}
+.seed-table th:first-child{border-radius:8px 0 0 0}
+.seed-table th:last-child{border-radius:0 8px 0 0}
+.seed-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--border);color:var(--text)}
+.seed-table tr:nth-child(even){background:var(--cream)}
+.seed-table .seeds{font-weight:600;color:var(--primary)}
+
+/* MOOD INDICATORS */
+.mood-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin:1rem 0}
+.mood{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:0.75rem 1rem;text-align:center;flex:1;min-width:100px}
+.mood h5{font-size:0.78rem;margin-bottom:0.15rem}
+.mood p{font-size:0.68rem;color:var(--text-muted)}
+
+/* TIER CARDS */
+.tier-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0}
+.tier{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.tier .tag{display:inline-block;font-size:0.65rem;font-weight:700;padding:0.15rem 0.6rem;border-radius:100px;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.06em}
+.tier .tag.free{background:var(--sage-light);color:var(--primary)}
+.tier .tag.bloom{background:var(--peach);color:#8B5E3C}
+.tier .tag.forest{background:#E0D4F5;color:#5B3A8C}
+.tier p{font-size:0.8rem;color:var(--text-muted);line-height:1.5}
+
+/* GARDEN THEMES */
+.themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.theme-card{border-radius:16px;overflow:hidden;box-shadow:0 8px 24px var(--shadow);transition:transform 0.3s}
+.theme-card:hover{transform:translateY(-6px)}
+.theme-card img{width:100%;height:220px;object-fit:cover;display:block}
+.theme-card-body{background:var(--bg-card);padding:1.25rem}
+.theme-card-body h4{font-size:0.95rem;margin-bottom:0.25rem}
+.theme-card-body p{font-size:0.78rem;color:var(--text-muted);line-height:1.5}
+
+/* FOCUS */
+.focus-row{display:grid;grid-template-columns:1.2fr 0.8fr;gap:2rem;align-items:center;margin-top:1.5rem}
+.focus-list{display:flex;flex-direction:column;gap:0.6rem}
+.focus-item{display:flex;align-items:flex-start;gap:0.75rem}
+.focus-dot{width:8px;height:8px;background:var(--sage);border-radius:50%;margin-top:6px;flex-shrink:0}
+.focus-item p{font-size:0.85rem;color:var(--text-muted);line-height:1.55}
+.timer-box{background:var(--green-deep);border-radius:20px;padding:3rem;display:flex;align-items:center;justify-content:center}
+.timer-num{font-family:'Fraunces',serif;font-size:4rem;color:white;font-weight:300;letter-spacing:0.05em}
+
+/* CHALLENGE TABLE */
+.challenge-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.82rem}
+.challenge-table th{text-align:left;padding:0.6rem 1rem;background:var(--sage-light);color:var(--primary);font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em}
+.challenge-table th:first-child{border-radius:8px 0 0 0}
+.challenge-table th:last-child{border-radius:0 8px 0 0}
+.challenge-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--border)}
+
+/* ACHIEVEMENT TABS */
+.ach-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;margin:1rem 0}
+.ach-tab{background:var(--bg-card);border:1px solid var(--border);border-radius:100px;padding:0.4rem 1rem;font-size:0.75rem;font-weight:500;color:var(--text-muted)}
+
+/* TOKEN TABLE */
+.token-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.82rem}
+.token-table th{text-align:left;padding:0.6rem 1rem;background:var(--accent);color:white;font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em}
+.token-table th:first-child{border-radius:8px 0 0 0}
+.token-table th:last-child{border-radius:0 8px 0 0}
+.token-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--border)}
+.token-table .tok{font-weight:600;color:var(--accent)}
+
+/* JOURNAL DUO */
+.duo-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.duo-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform 0.2s}
+.duo-card:hover{transform:translateY(-4px)}
+.duo-card img{width:100%;height:260px;object-fit:cover;object-position:top;display:block}
+.duo-card-body{padding:1.5rem}
+.duo-card-body .tag{display:inline-block;background:var(--sage-light);color:var(--primary);font-size:0.65rem;font-weight:600;padding:0.15rem 0.6rem;border-radius:100px;margin-bottom:0.5rem}
+.duo-card-body h4{font-size:1rem;margin-bottom:0.35rem}
+.duo-card-body p{font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+
+/* WEEKLY REPORT */
+.report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.report-stat{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+.report-num{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:600;color:var(--primary);margin-bottom:0.1rem}
+.report-label{font-size:0.72rem;color:var(--text-muted)}
+
+/* TIPS */
+.tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.5rem}
+.tip{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;transition:transform 0.2s}
+.tip:hover{transform:translateY(-3px)}
+.tip h4{font-size:0.9rem;margin-bottom:0.25rem}
+.tip p{font-size:0.8rem;color:var(--text-muted);line-height:1.55}
+
+/* PHILOSOPHY */
+.philosophy{background:var(--green-deep);border-radius:16px;padding:3rem;text-align:center;margin-top:3rem}
+.philosophy p{font-family:'Fraunces',serif;font-size:1.1rem;color:rgba(255,255,255,0.85);line-height:1.7;max-width:600px;margin:0 auto;font-style:italic}
+
+/* FOOTER */
+.footer{background:var(--accent);color:rgba(255,255,255,0.7);padding:3rem 2rem;margin-top:3rem}
+.footer-inner{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem;color:white;display:flex;align-items:center;gap:0.5rem}
+.footer-logo img{width:28px;height:28px;border-radius:6px}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.8rem;font-weight:500;transition:color 0.2s}
+.footer-links a:hover{color:white}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.35)}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .themes-grid,.tier-row,.tips-grid{grid-template-columns:1fr}
+  .duo-row,.focus-row{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:repeat(2,1fr)}
+  .mood-row{flex-direction:column}
+  .nav-links{gap:0.8rem}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+/* Nov 2026 additions */
+.new-tag{display:inline-block;background:var(--primary);color:#fff;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.15rem 0.5rem;border-radius:100px;margin-left:0.5rem;vertical-align:middle}
+.toc a.new{border-color:var(--sage);color:var(--primary)}
+.sticker-strip{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;justify-content:center;background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin:1.5rem 0}
+.sticker-strip img{height:64px;width:auto;filter:drop-shadow(0 4px 6px rgba(45,58,46,0.12))}
+.mood-mascots{display:grid;grid-template-columns:repeat(8,1fr);gap:0.75rem;margin:1.5rem 0}
+.mood-mascots div{text-align:center;font-size:0.72rem;font-weight:600;color:var(--text-muted)}
+.mood-mascots img{width:100%;max-width:84px;display:block;margin:0 auto 0.35rem}
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.plan{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.plan h4{font-size:1rem;margin-bottom:0.35rem}
+.plan p{font-size:0.78rem;color:var(--text-muted);line-height:1.55}
+.plan.hl{border-color:var(--sage);box-shadow:0 8px 24px var(--shadow)}
+.one-off{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+@media(max-width:768px){.plan-grid,.one-off,.three-col{grid-template-columns:1fr}.mood-mascots{grid-template-columns:repeat(4,1fr)}}
+
+code{font-family:ui-monospace,Menlo,monospace;font-size:0.85em;background:var(--cream);border:1px solid var(--border);border-radius:5px;padding:0.05rem 0.35rem}
+.app-shot{display:block;width:min(320px,80%);margin:1.75rem auto;border-radius:40px;border:8px solid #2B2118;box-shadow:0 30px 60px rgba(45,58,46,0.18)}
+
+@media(max-width:768px){.nav-links>a:not(.nav-cta){display:none!important}.lang{margin-left:0!important}.lang a{display:inline-block!important}}.lang{display:flex;gap:0.15rem;margin-left:0.5rem}.lang a{font-size:0.72rem!important;padding:0.2rem 0.45rem;border-radius:6px;font-weight:600!important;letter-spacing:0.04em}.lang a.on{background:var(--sage-light);color:var(--primary)!important}
+</style>
+<style id="mobile-fix">
+@media(max-width:768px){
+  .nav{padding:0 1rem}
+  .nav-logo{font-size:1.05rem;gap:.4rem;white-space:nowrap;flex-shrink:0}
+  .nav-logo img{width:28px;height:28px}
+  .nav-links{gap:.8rem;flex-shrink:0}
+  .nav-links a{white-space:nowrap;font-size:.8rem}
+  .nav-links a:not(.nav-cta):first-child{display:none}
+  .nav-cta{padding:.45rem .95rem;font-size:.75rem!important;line-height:1.3}
+  .footer-inner{justify-content:center;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:.6rem 1.2rem}
+  footer{padding:2.5rem 1.25rem}
+}
+@media(max-width:360px){
+  .nav-links a[href$="/support"]{display:none}
+}
+</style>
+<style id="lang-css">.lang-dd{position:relative}.lang-dd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:#3D6B4F;background:#E3ECE2;border-radius:100px;padding:.38rem .8rem;user-select:none}.lang-dd summary::-webkit-details-marker{display:none}.lang-dd summary svg{width:14px;height:14px}.lang-dd summary .chev{width:10px;height:10px;transition:transform .2s}.lang-dd[open] summary .chev{transform:rotate(180deg)}.lang-dd ul{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;max-height:70vh;overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #c8eac8;border-radius:16px;box-shadow:0 18px 40px rgba(20,50,30,.16);z-index:300}.lang-dd li a{display:flex;justify-content:space-between;gap:14px;font-size:.9rem!important;font-weight:500!important;padding:9px 12px;border-radius:10px;color:#1a2e1a!important;white-space:nowrap}.lang-dd li a small{font-size:.66rem;letter-spacing:.06em;color:#7a8e7a;font-weight:600}.lang-dd li a:hover{background:#f4faf4}.lang-dd li a.on{background:#2d4a2d;color:#fff!important}.lang-dd li a.on small{color:rgba(255,255,255,.7)}@media(max-width:700px){nav .back-btn{padding:6px 12px!important;font-size:.8rem!important}.lang-dd summary{padding:.34rem .6rem}.links{gap:.55rem!important}}@media(max-width:900px){nav .nav-links{display:flex!important;gap:10px}nav .nav-links>a:not(.back-btn){display:none}}</style><link href="https://bloomdayapp.com/guide/" hreflang="en" rel="alternate"/><link href="https://bloomdayapp.com/guide/tr/" hreflang="tr" rel="alternate"/><link href="https://bloomdayapp.com/guide/es/" hreflang="es" rel="alternate"/><link href="https://bloomdayapp.com/guide/fr/" hreflang="fr" rel="alternate"/><link href="https://bloomdayapp.com/guide/de/" hreflang="de" rel="alternate"/><link href="https://bloomdayapp.com/guide/it/" hreflang="it" rel="alternate"/><link href="https://bloomdayapp.com/guide/pt/" hreflang="pt" rel="alternate"/><link href="https://bloomdayapp.com/guide/ru/" hreflang="ru" rel="alternate"/><link href="https://bloomdayapp.com/guide/ja/" hreflang="ja" rel="alternate"/><link href="https://bloomdayapp.com/guide/ko/" hreflang="ko" rel="alternate"/><link href="https://bloomdayapp.com/guide/zh/" hreflang="zh" rel="alternate"/><link href="https://bloomdayapp.com/guide/zh-tw/" hreflang="zh-TW" rel="alternate"/><link href="https://bloomdayapp.com/guide/th/" hreflang="th" rel="alternate"/><link href="https://bloomdayapp.com/guide/" hreflang="x-default" rel="alternate"/><link href="https://bloomdayapp.com/guide/zh-tw/" rel="canonical"/></head>
+<body>
+<nav class="nav">
+<a class="nav-logo" href="/">
+<img alt="BloomDay" src="../images/guide-01.png"/>BloomDay
+  </a>
+<div class="nav-links">
+<a href="/">首頁</a>
+<a href="/support/zh-tw/">支援</a>
+<a href="/press/">媒體</a>
+<a class="nav-cta" href="https://apps.apple.com/tr/app/bloomday-tasks-garden/id6760038056">免費下載</a>
+<details class="lang-dd"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>ZH-TW<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg></summary><ul><li><a href="/guide/" hreflang="en" lang="en">English<small>EN</small></a></li><li><a href="/guide/tr/" hreflang="tr" lang="tr">Türkçe<small>TR</small></a></li><li><a href="/guide/es/" hreflang="es" lang="es">Español<small>ES</small></a></li><li><a href="/guide/fr/" hreflang="fr" lang="fr">Français<small>FR</small></a></li><li><a href="/guide/de/" hreflang="de" lang="de">Deutsch<small>DE</small></a></li><li><a href="/guide/it/" hreflang="it" lang="it">Italiano<small>IT</small></a></li><li><a href="/guide/pt/" hreflang="pt" lang="pt">Português<small>PT</small></a></li><li><a href="/guide/ru/" hreflang="ru" lang="ru">Русский<small>RU</small></a></li><li><a href="/guide/ja/" hreflang="ja" lang="ja">日本語<small>JA</small></a></li><li><a href="/guide/ko/" hreflang="ko" lang="ko">한국어<small>KO</small></a></li><li><a href="/guide/zh/" hreflang="zh" lang="zh">简体中文<small>ZH</small></a></li><li><a href="/guide/zh-tw/" hreflang="zh-TW" lang="zh-TW" class="on">繁體中文<small>ZH-TW</small></a></li><li><a href="/guide/th/" hreflang="th" lang="th">ไทย<small>TH</small></a></li></ul></details>
+</div>
+</nav>
+<section class="guide-hero">
+<div class="badge">完整指南</div>
+<h1><em>BloomDay</em> 是怎麼運轉的</h1>
+<p>規劃一天，攢下種子，照料花園，寫下日記。應用裡所有的玩法、規則和獎勵，都在這裡。</p>
+</section>
+<div class="toc">
+<a href="#s1">任務</a>
+<a href="#s2">種子</a>
+<a href="#s3">植物</a>
+<a href="#s4">花園</a>
+<a href="#s5">專注模式</a>
+<a href="#s6">挑戰</a>
+<a href="#s7">成就</a>
+<a href="#s8">代幣</a>
+<a class="new" href="#s9">日記</a>
+<a href="#s10">時光膠囊</a>
+<a class="new" href="#s11">Bloom Board</a>
+<a href="#s12">成長軌跡</a>
+<a class="new" href="#s13">心情與小元件</a>
+<a class="new" href="#s14">Notion</a>
+<a class="new" href="#s15">Obsidian</a>
+<a class="new" href="#s16">郵件新增</a>
+<a class="new" href="#s17">手錶</a>
+<a class="new" href="#s18">Mac 與同步</a>
+<a href="#s19">方案</a>
+<a href="#s20">小貼士</a>
+</div>
+<!-- 01 TASKS -->
+<section class="gs" id="s1">
+<div class="gs-num">01 · 任務</div>
+<h2><em>一切</em>的根</h2>
+<p class="desc">你攢下的每一顆種子，買下的每一株植物，養成的每一次連續打卡，都從完成一項任務開始。</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>新增任務</h4><p>直接輸入，或者點麥克風說出來。BloomDay 藉助手機自帶的語音識別來聽，並從句子裡找出日期和時間，應用的 13 種語言都支援。分類可選工作、健康、家、學習、社交和自己。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>設定時間段</h4><p>給任務設定開始時間和時長。在這個時間段內完成，就能多得一顆獎勵種子。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>新增提醒</h4><p>選擇在任務開始前多少分鐘收到通知。</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>新增備註</h4><p>附上一條簡短的備註，補充背景。它會以斜體顯示在任務名稱下方。</p></div></div>
+<div class="num-step"><div class="n">5</div><div><h4>完成</h4><p>點一下圓圈完成任務，獲得 2 顆種子。向左滑動可以推遲或刪除。</p></div></div>
+</div>
+<div class="note-box">日曆可以向前翻 180 天，向後翻 365 天。點任意一天，就能檢視當天的任務，或者提前規劃。當天的任務全部完成後，BloomDay 會用一句簡短的收尾話來慶祝。如果你一天里加了十五項以上的任務，吉祥物會來問問你還好嗎。</div>
+</section>
+<hr class="divider"/>
+<!-- 02 SEEDS -->
+<section class="gs" id="s2">
+<div class="gs-num">02 · 種子與經濟</div>
+<h2>花園裡的<em>貨幣</em></h2>
+<p class="desc">種子來自穩定的努力，花在植物和裝飾上。我們希望每一顆都讓人覺得是自己掙來的。</p>
+<table class="seed-table fade-in">
+<tr><th>行動</th><th>種子</th><th>說明</th></tr>
+<tr><td>完成任務</td><td class="seeds">+2</td><td>基礎數量。每項任務每天一次。</td></tr>
+<tr><td>在時間段內完成</td><td class="seeds">+1</td><td>在基礎 2 顆之上的獎勵。</td></tr>
+<tr><td>在專注模式中完成</td><td class="seeds">+1</td><td>可以和時間段獎勵疊加。</td></tr>
+<tr><td>每日挑戰</td><td class="seeds">+3 到 +10</td><td>每天一個挑戰，獎勵因挑戰而異。</td></tr>
+<tr><td>完成專注時段</td><td class="seeds">+3</td><td>計時器走完時。</td></tr>
+<tr><td>解鎖成就</td><td class="seeds">+5</td><td>每個成就都有。</td></tr>
+<tr><td>植物盛開</td><td class="seeds">+20</td><td>同時獲得一枚韌性代幣。</td></tr>
+<tr><td>集齊植物圖鑑</td><td class="seeds">不等</td><td>另有徽章和一件裝飾。</td></tr>
+<tr><td>植物小測驗</td><td class="seeds">不等</td><td>回答關於你的植物的問題。</td></tr>
+</table>
+<div class="note-box">種子不會過期。Eden 裡的稀有植物要 300 到 400 顆，最大的樹要 500 顆，所以得靠好幾天的穩定積累。這份緊張感是特意留下的。</div>
+</section>
+<hr class="divider"/>
+<!-- 03 PLANTS -->
+<section class="gs" id="s3">
+<div class="gs-num">03 · 植物</div>
+<h2>品種、生長與<em>盛開</em></h2>
+<p class="desc">橫跨三種環境、手繪的植物超過 200 種。植物靠澆水生長，所以完成任務把它們帶回家，再用澆水把它們養大。</p>
+<img alt="Growth Timeline" class="fade-in" src="../images/guide-02.png" style="width:100%;border-radius:12px;margin-bottom:2rem"/>
+<h3 style="font-size:1.1rem;margin-bottom:0.75rem">澆水心情</h3>
+<div class="mood-row fade-in">
+<div class="mood"><h5>茁壯</h5><p>今天澆過水</p></div>
+<div class="mood"><h5>開心</h5><p>隔了 1 天</p></div>
+<div class="mood"><h5>口渴</h5><p>隔了 2 天</p></div>
+<div class="mood"><h5>蔫了</h5><p>隔了 3 天</p></div>
+<div class="mood"><h5>告急</h5><p>隔了 4 天以上</p></div>
+</div>
+<div class="note-box">BloomDay 裡的植物不會死。告急的植物再澆一次水就會緩過來。免費賬號每天的澆水次數有上限，付費方案可以無限澆水。</div>
+<h3 style="font-size:1.1rem;margin:1.5rem 0 0.75rem">植物等級</h3>
+<div class="tier-row fade-in">
+<div class="tier"><span class="tag free">免費</span><p>龜背竹、虎皮蘭、仙人球、綠蘿這樣的入門品種。</p></div>
+<div class="tier"><span class="tag bloom">Bloom</span><p>花葉竹芋、橡皮樹、白鶴芋、蘭花這樣的精選品種。</p></div>
+<div class="tier"><span class="tag forest">Forest 與 Eden</span><p>稀有植物、矮化果樹、傳統蔬菜，還有巨樹。</p></div>
+</div>
+<div class="note-box">每株植物都配有真實的植物小知識，用應用的 13 種語言呈現。季節性植物限時上架，主題圖鑑則透過一次性購買加入新品種。</div>
+</section>
+<hr class="divider"/>
+<!-- 04 GARDEN -->
+<section class="gs" id="s4">
+<div class="gs-num">04 · 花園</div>
+<h2>三個世界，<em>19 個主題</em></h2>
+<p class="desc">花園映照著背後的努力。擺放植物，新增裝飾，切換主題。</p>
+<div class="themes-grid fade-in">
+<div class="theme-card"><img alt="BloomDay interior theme" src="../images/guide-03.webp"/><div class="theme-card-body"><h4>室內</h4><p>溫馨小屋、禪意工作室、北歐閣樓、宏偉莊園、摩洛哥露臺、地中海、閣樓秘密基地。</p></div></div>
+<div class="theme-card"><img alt="Garden" src="../images/guide-04.jpg"/><div class="theme-card-body"><h4>花園</h4><p>英式花園、日式庭園、熱帶花園、冬日花園、樹屋、野餐草坪。</p></div></div>
+<div class="theme-card"><img alt="Allotment" src="../images/guide-05.jpg"/><div class="theme-card-body"><h4>菜園</h4><p>菜園、溫室、屋頂農場、夜間花園、鄉村小屋、托斯卡納葡萄園。</p></div></div>
+</div>
+<div class="num-steps fade-in" style="margin-top:2rem">
+<div class="num-step"><div class="n">1</div><div><h4>切換環境</h4><p>室內植物放在「室內」，戶外的花和樹放在「花園」，蔬菜和香草放在「菜園」。每個環境都有專屬圖鑑。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>選擇主題</h4><p>溫馨小屋、英式花園和菜園免費。其餘的可以用 Bloom、Forest 或 Eden 解鎖。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>去苗圃買植物</h4><p>點一株植物，可以看到價格、等級、拉丁學名和小知識，然後用種子把它帶回花園。</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>佈置你的空間</h4><p>把植物和 100 多種裝飾拖到想放的位置，調整大小，長按即可移除。</p></div></div>
+<div class="num-step"><div class="n">5</div><div><h4>分享花園</h4><p>把花園連同你的記錄儲存成圖片，發到任何地方。</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 05 FOCUS MODE -->
+<section class="gs" id="s5">
+<div class="gs-num">05 · 專注模式</div>
+<h2>一間適合<em>深度工作</em>的安靜房間</h2>
+<p class="desc">全屏計時器，配有環境音、會呼吸的植物，以及結束時的一份小獎勵。</p>
+<div class="focus-row fade-in">
+<div class="focus-list">
+<div class="focus-item"><span class="focus-dot"></span><p>選擇 25、45、60 或 90 分鐘。會呼吸的植物幫你穩住心神。</p></div>
+<div class="focus-item"><span class="focus-dot"></span><p>從 18 種環境音裡挑一個，有 Lo-fi、雨聲、鳥鳴、鋼琴、塔布拉鼓、Downbeat、Cumbia、Afrobeat、黑膠和呼嚕嚕的貓。</p></div>
+<div class="focus-item"><span class="focus-dot"></span><p>專注期間完成的任務會多得一顆種子，完整結束一個時段再得 +3。中途退出就沒有獎勵。</p></div>
+<div class="focus-item"><span class="focus-dot"></span><p>你想退出時，BloomDay 會先確認一下。點取消就回到計時器。</p></div>
+</div>
+<div class="timer-box"><span class="timer-num">25:00</span></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 06 CHALLENGES -->
+<section class="gs" id="s6">
+<div class="gs-num">06 · 每日挑戰</div>
+<h2>每天一個<em>新目標</em></h2>
+<p class="desc">每天早上，BloomDay 會挑出當天的一個挑戰。你完成之後，卡片變成綠色，種子立刻到賬。</p>
+<table class="challenge-table fade-in">
+<tr><th>挑戰</th><th>條件</th></tr>
+<tr><td>雙倍</td><td>完成 2 項任務。</td></tr>
+<tr><td>三連成長</td><td>完成 3 項任務。</td></tr>
+<tr><td>高效的一天</td><td>完成 5 項任務。</td></tr>
+<tr><td>清空清單</td><td>完成今天計劃的所有任務。</td></tr>
+<tr><td>早起的鳥兒</td><td>中午前完成一項任務。</td></tr>
+<tr><td>晨間儀式</td><td>上午 10 點前完成一項任務。</td></tr>
+<tr><td>按時行動</td><td>完成一項設了時間的任務。</td></tr>
+<tr><td>提前規劃</td><td>給今天的一項任務設定時間。</td></tr>
+<tr><td>澆水日與綠手指</td><td>給一株植物澆水。</td></tr>
+<tr><td>用心澆灌</td><td>完成一項任務，並給一株植物澆水。</td></tr>
+<tr><td>保持火苗</td><td>連續打卡 3 天。</td></tr>
+</table>
+</section>
+<hr class="divider"/>
+<!-- 07 ACHIEVEMENTS -->
+<section class="gs" id="s7">
+<div class="gs-num">07 · 成就</div>
+<h2><em>為你慶祝</em>的里程碑</h2>
+<p class="desc">徽章共 58 枚，包括六個類別的 48 項成就和 10 套植物圖鑑。每解鎖一項成就，立刻獲得 +5 種子。</p>
+<div class="ach-tabs fade-in">
+<span class="ach-tab">任務</span><span class="ach-tab">連續打卡</span><span class="ach-tab">花園</span><span class="ach-tab">澆水</span><span class="ach-tab">種子</span><span class="ach-tab">特別</span><span class="ach-tab">圖鑑</span>
+</div>
+<div class="note-box">成就圍繞這樣的時刻展開：第一項任務、連續 30 天、集齊十株植物、第一次專注時段。圖鑑則是養成一組主題植物，集齊後可獲得種子、徽章和一件花園裝飾。</div>
+</section>
+<hr class="divider"/>
+<!-- 08 TOKENS -->
+<section class="gs" id="s8">
+<div class="gs-num">08 · 韌性代幣</div>
+<h2><em>掙來的</em>，不是買來的</h2>
+<p class="desc">韌性代幣是 BloomDay 裡最稀有的東西，用錢買不到。最多可以同時持有 10 枚。</p>
+<table class="token-table fade-in">
+<tr><th>里程碑</th><th>代幣</th></tr>
+<tr><td>連續 7 天</td><td class="tok">+1</td></tr>
+<tr><td>連續 14 天</td><td class="tok">+1</td></tr>
+<tr><td>連續 30 天</td><td class="tok">+1</td></tr>
+<tr><td>連續 100 天</td><td class="tok">+1</td></tr>
+<tr><td>植物盛開</td><td class="tok">+1</td></tr>
+</table>
+<div class="note-box">連續打卡中斷時，BloomDay 會建議用一枚代幣把它救回來。植物不需要代幣，因為一點水總能讓它們重新精神起來。</div>
+</section>
+<hr class="divider"/>
+<!-- 09 JOURNAL -->
+<section class="gs" id="s9">
+<div class="gs-num">09 · 日記 <span class="new-tag">新</span></div>
+<h2><em>由你裝飾</em>的頁面</h2>
+<p class="desc">你的花園有了一本筆記本。在空白頁或模板上寫下這一天，再用黏土貼紙、和紙膠帶和熒光筆字來裝飾。</p>
+<div class="sticker-strip fade-in"><img alt="" src="../images/guide-06.webp"/><img alt="" src="../images/guide-07.webp"/><img alt="" src="../images/guide-08.webp"/><img alt="" src="../images/guide-09.webp"/><img alt="" src="../images/guide-10.webp"/><img alt="" src="../images/guide-11.webp"/><img alt="" src="../images/guide-12.webp"/><img alt="" src="../images/guide-13.webp"/><img alt="" src="../images/guide-14.webp"/><img alt="" src="../images/guide-15.webp"/></div>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>開始一頁</h4><p>選擇空白頁，或現成的日、周、月、習慣模板。點今日提問，會開啟一頁以這個問題為標題的日記。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>書寫</h4><p>新增標題、備註和印章風格的文字。想說話也可以，不用打字。把頁面和一株植物關聯起來，再選一張紙。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>裝飾</h4><p>18 套、250 多款黏土貼紙。有和紙膠帶、日期與月份標題、數字、對話氣泡、天氣、小動物、零食、索引標籤、習慣和塗鴉。印章和徽章會隨著成長解鎖，今天的心情吉祥物也隨時可以貼到頁面上。</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>儲存與分享</h4><p>儲存的頁面可以在同一個編輯器裡重新開啟修改。把喜歡的頁面釘在 Bloom Board 上，或把頁面匯出為 PDF。</p></div></div>
+</div>
+<img alt="Choosing a journal page in BloomDay" class="app-shot fade-in" src="../images/guide-16.webp"/>
+<div class="note-box">免費賬號可以儲存 3 頁日記，使用 15 款貼紙。Bloom、Forest 和 Eden 解鎖更多貼紙套裝和不限頁數。Journal Kit 是一次性購買，永久解鎖所有貼紙。成套的模板包含在方案裡。</div>
+</section>
+<hr class="divider"/>
+<!-- 10 TIME CAPSULE -->
+<section class="gs" id="s10">
+<div class="gs-num">10 · 時光膠囊</div>
+<h2>寫給<em>未來的自己</em></h2>
+<p class="desc">挑一株植物，給它開花時的你寫一封信。</p>
+<div class="duo-row fade-in">
+<div class="duo-card"><img alt="Time Capsule" src="../images/guide-17.jpg"/><div class="duo-card-body"><span class="tag">時光膠囊</span><h4>封存到盛開那天</h4><p>植物生長期間，膠囊一直關著。等它完全盛開，信會自己開啟。</p></div></div>
+<div class="duo-card"><img alt="Sealed time capsule" src="../images/guide-18.webp"/><div class="duo-card-body"><span class="tag">耐心</span><h4>沒法催</h4><p>膠囊不能買，不能跳過，也不能提前開啟。把它封進一株長得慢的植物裡，等它開花時，你多半已經忘了自己寫過什麼。</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 11 BLOOM BOARD -->
+<section class="gs" id="s11">
+<div class="gs-num">11 · Bloom Board <span class="new-tag">新</span></div>
+<h2>把<em>你正在經營的生活</em>釘起來</h2>
+<p class="desc">用黏土圖釘做成的願景板，可以釘上目標、地點、習慣和小確幸。在板上隨意擺放，再以圖片形式分享。</p>
+<div class="sticker-strip fade-in"><img alt="" src="../images/guide-19.webp" style="height:84px"/><img alt="" src="../images/guide-20.webp" style="height:84px"/><img alt="" src="../images/guide-21.webp" style="height:84px"/><img alt="" src="../images/guide-22.webp" style="height:84px"/><img alt="" src="../images/guide-23.webp" style="height:84px"/><img alt="" src="../images/guide-24.webp" style="height:84px"/><img alt="" src="../images/guide-25.webp" style="height:84px"/><img alt="" src="../images/guide-26.webp" style="height:84px"/></div>
+<img alt="A Bloom Board in BloomDay" class="app-shot fade-in" src="../images/guide-27.webp"/>
+<div class="note-box">免費賬號也有一塊像樣的板，每個日常主題各有一枚入門圖釘。方案可以解鎖全部圖釘系列。你的板還能作為小元件放在主螢幕上。</div>
+</section>
+<hr class="divider"/>
+<!-- 12 GROWTH JOURNEY -->
+<section class="gs" id="s12">
+<div class="gs-num">12 · 成長軌跡</div>
+<h2>一週七天，<em>一目瞭然</em></h2>
+<p class="desc">每週，BloomDay 會總結你的進展，標題會根據你實際的完成率而變化。每個月有一張可以留念的卡片，一整年也有一份回顧。</p>
+<div class="report-grid fade-in">
+<div class="report-stat"><div class="report-num">10/11</div><div class="report-label">完成的任務</div></div>
+<div class="report-stat"><div class="report-num">7</div><div class="report-label">連續天數</div></div>
+<div class="report-stat"><div class="report-num">+45</div><div class="report-label">攢下的種子</div></div>
+<div class="report-stat"><div class="report-num">2</div><div class="report-label">養成的植物</div></div>
+</div>
+<div class="note-box">成長時間線會按順序列出你的完美一天、新植物和解鎖的主題。周卡和月卡都可以作為圖片分享。</div>
+</section>
+<hr class="divider"/>
+<!-- 13 MOODS & WIDGETS -->
+<section class="gs" id="s13">
+<div class="gs-num">13 · 心情吉祥物與小元件 <span class="new-tag">新</span></div>
+<h2>你<em>今天</em>怎麼樣？</h2>
+<p class="desc">點一下個人資料卡片，選一個符合今天的吉祥物。它會成為你到明天為止的頭像，並作為貼紙出現在日記裡。</p>
+<div class="mood-mascots fade-in"><div><img alt="慌張" src="../images/guide-28.webp"/>慌張</div><div><img alt="不堪重負" src="../images/guide-29.webp"/>不堪重負</div><div><img alt="發懵" src="../images/guide-30.webp"/>發懵</div><div><img alt="平靜" src="../images/guide-31.webp"/>平靜</div><div><img alt="警覺" src="../images/guide-32.webp"/>警覺</div><div><img alt="一般" src="../images/guide-33.webp"/>一般</div><div><img alt="開心" src="../images/guide-34.webp"/>開心</div><div><img alt="難過" src="../images/guide-35.webp"/>難過</div></div>
+<div class="note-box">你的心情只留在手機裡。它不會進入分析，不會被備份，也不會同步。所有吉祥物都免費。</div>
+<h3 style="font-size:1.1rem;margin:1.75rem 0 0.75rem">主螢幕小元件</h3>
+<div class="three-col fade-in">
+<div class="tip"><h4>連續打卡</h4><p>當前和最長的連續天數，一眼就能看到。</p></div>
+<div class="tip"><h4>花園</h4><p>你的植物和你的收藏。</p></div>
+<div class="tip"><h4>Bloom Board</h4><p>你選的圖釘，直接放在主螢幕上。</p></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 14 NOTION & REPEATS -->
+<section class="gs" id="s14">
+<div class="gs-num">14 · Notion 與重複任務 <span class="new-tag">新</span></div>
+<h2>帶上<em>你自己的系統</em></h2>
+<p class="desc">BloomDay 可以連線 Notion 和 Obsidian。用 Notion 時，選一個任務資料庫，Notion 裡的任務就會出現在 BloomDay。在這裡完成一項，Notion 裡也會打上勾，你的花園也隨之成長。</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>連線 Notion</h4><p>開啟設定，在整合裡找到 Notion，登入後選擇要同步的資料庫。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>在哪都能幹活</h4><p>完成狀態雙向同步。隨時可以在同一個頁面斷開連線。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>設定重複</h4><p>可選一次、每天、工作日、每週、每兩週、每月，或者在日曆上自己挑的具體日期。每天的完成情況單獨記錄。</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>停止重複</h4><p>把重複任務向左滑，點停止。它會變成一次性任務，提醒也會取消。</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 15 OBSIDIAN -->
+<section class="gs" id="s15">
+<div class="gs-num">15 · Obsidian <span class="new-tag">新</span></div>
+<h2>你的筆記庫，<em>長進花園裡</em></h2>
+<p class="desc">BloomDay 會讀取你 Obsidian 筆記庫裡的核取方塊，把它們變成任務。不用線上設定，筆記也都留在原處。</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>選擇筆記庫</h4><p>開啟設定，在整合裡點 Obsidian，選擇你的筆記庫資料夾。如果筆記庫放在 iCloud Drive，就去那裡的 Obsidian 資料夾裡找。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>照常寫任務</h4><p>筆記裡任何形如 <code>- [ ] 任務</code> 的行，都會出現在今天的清單裡。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>在哪都能完成</h4><p>在 BloomDay 裡完成任務，筆記裡的核取方塊也會打上勾，你的花園也隨之成長。</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>新任務有了落腳處</h4><p>在 BloomDay 裡新增的任務，會寫進筆記庫頂層的 BloomDay 筆記裡。</p></div></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- 16 EMAIL & EXTENSIONS -->
+<section class="gs" id="s16">
+<div class="gs-num">16 · 郵件與分享新增任務 <span class="new-tag">新</span></div>
+<h2>把它發進<em>你的花園</em></h2>
+<p class="desc">任務不一定要在應用裡誕生。發郵件、從別的應用分享，或者儲存瀏覽器裡的頁面，它們都會來到 BloomDay。</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>找到你的地址</h4><p>依次開啟設定、整合、郵件新增任務。你會得到一個以 @bloomdayapp.com 結尾的專屬地址。別給別人，因為發到這裡的內容都會變成任務。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>寫郵件或轉發郵件</h4><p>郵件主題會成為任務，郵件第一行會成為備註。在主題裡寫上日期或時間，比如「明天 10 點給牙醫打電話」，BloomDay 就會幫你設好，應用的 13 種語言都支援。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>從任何應用分享</h4><p>在 iPhone、iPad 和 Mac 上點分享，選擇 BloomDay。分享的連結會變成以「稍後檢視：」開頭的任務，連結儲存在備註裡。在 Mac 上，請在系統設定的擴充套件裡，到分享項下開啟一次。</p></div></div>
+<div class="num-step"><div class="n">4</div><div><h4>從 Safari 儲存</h4><p>在 Safari 裡開啟 BloomDay 擴充套件，在任何頁面點它的圖示。修改任務和備註，點「傳送到我的花園」。Chrome 擴充套件也在路上。</p></div></div>
+</div>
+<div class="note-box">應用關著的時候發來的任務，會在你下次開啟 BloomDay 時等著你。</div>
+</section>
+<hr class="divider"/>
+<!-- 17 WATCHES -->
+<section class="gs" id="s17">
+<div class="gs-num">17 · Apple Watch 與 Wear OS <span class="new-tag">新</span></div>
+<h2><em>手腕上</em>的今天</h2>
+<p class="desc">手錶上的迷你 BloomDay。它顯示今天要緊的事，讓你不用掏手機就能新增任務。</p>
+<div class="three-col fade-in">
+<div class="tip"><h4>今天</h4><p>你今天的任務，帶進度環。點一項任務即可完成。</p></div>
+<div class="tip"><h4>明天</h4><p>安靜地看一眼接下來有什麼。</p></div>
+<div class="tip"><h4>連續打卡</h4><p>你當前的連續天數和本週的每一天。</p></div>
+</div>
+<div class="num-steps fade-in" style="margin-top:1.5rem">
+<div class="num-step"><div class="n">1</div><div><h4>語音新增</h4><p>點加號，說話或輸入。說出日期或時間，手機會幫你設好。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>Apple Watch</h4><p>在 iPhone 上安裝 BloomDay，手錶應用就會在 Watch 應用裡準備好。把 BloomDay 複雜功能加到錶盤上，一眼就能看到你的一天。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>Wear OS</h4><p>Android 手錶上是同樣的頁面。在 Android 手機上安裝 BloomDay，手錶應用會隨之從 Google Play 一起裝上。</p></div></div>
+</div>
+<div class="note-box">手錶從手機獲取任務，所以安裝後請在手機上開啟一次 BloomDay。在手錶上新增的任務，會在你下次於手機上開啟 BloomDay 時儲存。</div>
+</section>
+<hr class="divider"/>
+<!-- 18 MAC & SYNC -->
+<section class="gs" id="s18">
+<div class="gs-num">18 · Mac、iPad 與同步 <span class="new-tag">新</span></div>
+<h2>一座花園，<em>所有螢幕</em></h2>
+<p class="desc">BloomDay 可以在 iPhone、iPad、Mac 和 Android 上執行。用同一個賬號登入，一切都會跟著你。</p>
+<div class="num-steps fade-in">
+<div class="num-step"><div class="n">1</div><div><h4>登入</h4><p>可以用 Apple、Google 或郵箱。任務、日記頁面、花園和進度會在你的裝置之間同步。</p></div></div>
+<div class="num-step"><div class="n">2</div><div><h4>立即同步</h4><p>BloomDay 會自動同步。開啟設定，再進入同步，可以檢視上次執行的時間，或者馬上同步。</p></div></div>
+<div class="num-step"><div class="n">3</div><div><h4>在 Mac 上工作</h4><p>在寬敞舒服的螢幕上規劃任務、編輯日記。Mac 應用裡沒有廣告。</p></div></div>
+</div>
+<div class="note-box">你新增到日記頁面的照片，目前留在新增它的那臺裝置上。訪客模式下，所有內容都留在這一臺裝置上，直到你登入。</div>
+</section>
+<hr class="divider"/>
+<!-- 19 PLANS -->
+<section class="gs" id="s19">
+<div class="gs-num">19 · 方案</div>
+<h2>免費開始，<em>長大靠你</em></h2>
+<p class="desc">BloomDay 免費使用，偶爾有廣告。付費方案去掉廣告，並解鎖更多花園和日記內容。</p>
+<div class="plan-grid fade-in">
+<div class="plan"><h4>免費</h4><p>任務、種子、入門植物、三個免費主題、專注模式、3 頁日記、入門貼紙和 Bloom Board 圖釘。</p></div>
+<div class="plan"><h4>Bloom</h4><p>無廣告、無限澆水、精選植物和主題、更多貼紙套裝、不限頁數的日記。</p></div>
+<div class="plan"><h4>Forest</h4><p>包含 Bloom 的全部內容，另有稀有植物、更多主題和更多貼紙套裝。</p></div>
+<div class="plan hl"><h4>Eden</h4><p>BloomDay 提供的一切。也可以一次性買斷，終身使用。</p></div>
+</div>
+<h3 style="font-size:1.1rem;margin:1.75rem 0 0.75rem">一次性購買</h3>
+<div class="one-off fade-in">
+<div class="tip"><h4>圖鑑</h4><p>稀有室內植物、日式庭園、果園、傳統蔬菜園、香草花園、冬日、秋日、玻璃生態瓶這樣的主題包。每個都用種子解鎖新的場景、植物或裝飾。</p></div>
+<div class="tip"><h4>全部圖鑑</h4><p>一次購買所有圖鑑，比單買便宜。</p></div>
+<div class="tip"><h4>Journal Kit</h4><p>所有日記貼紙，現在的和今後常規套裝裡的，永久解鎖。</p></div>
+</div>
+<div class="note-box">Eden 和終身版使用者已經包含全部圖鑑和 Journal Kit。換了新手機，可以在方案頁面恢復購買。</div>
+</section>
+<hr class="divider"/>
+<!-- 20 TIPS -->
+<section class="gs" id="s20">
+<div class="gs-num">20 · 小貼士</div>
+<h2>把<em>你的花園</em>養得更好</h2>
+<p class="desc">一些實用的小建議，幫你養成習慣，按你吃得消的節奏養花園。</p>
+<div class="tips-grid fade-in">
+<div class="tip"><h4>每天澆水</h4><p>成長來自澆水。開啟應用，給植物澆點水，其餘的會跟上來。</p></div>
+<div class="tip"><h4>難的任務開專注模式</h4><p>專注期間完成的任務多得一顆種子，整個時段再加三顆。</p></div>
+<div class="tip"><h4>為稀有植物攢種子</h4><p>Forest 和 Eden 的植物要好幾百顆種子。攢的過程本身就是掙來的實感。</p></div>
+<div class="tip"><h4>守住連續打卡</h4><p>完成一項任務，連續打卡就還在。慢吞吞的日子裡，挑最小的那項。</p></div>
+<div class="tip"><h4>開口說任務</h4><p>說一句「明天 6 點給媽媽打電話」，BloomDay 會替你填好日期和時間。在手錶上也能用。</p></div>
+<div class="tip"><h4>用紙頁收尾一天</h4><p>晚上寫短短一頁日記就夠了。一張貼紙加三行字，也算一天。</p></div>
+</div>
+<div class="philosophy fade-in">
+<p>我們希望每一份獎勵都是真實努力的結果，而不是捷徑。成長是安靜的，一項任務、一天、一片葉子地往前走。</p>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-inner">
+<div><div class="footer-logo"><img alt="BloomDay" src="../images/guide-01.png"/>BloomDay</div></div>
+<div class="footer-links">
+<a href="/">首頁</a>
+<a href="https://bloomdayapp.com/privacy">隱私政策</a>
+<a href="/support/zh-tw/">支援</a>
+<a href="/press/">媒體</a>
+<a href="https://instagram.com/bloomday.app">Instagram</a>
+<a href="mailto:bloomday.app@icloud.com">聯絡我們</a>
+</div>
+<div class="footer-copy">BloomDay 2026。保留所有權利。</div>
+</div>
+</footer>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+<script>(function(){try{localStorage.setItem('bloomday_lang',document.documentElement.lang)}catch(e){}document.addEventListener('click',function(e){document.querySelectorAll('.lang-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});document.querySelectorAll('.lang-dd li a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('bloomday_lang',a.getAttribute('hreflang'))}catch(e){}})});if(!document.referrer||document.referrer.indexOf(location.host)<0){try{if(!sessionStorage.getItem('bd_langredir')){sessionStorage.setItem('bd_langredir','1');}}catch(e){}}})();</script></body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BloomDay · 支持</title><meta content="可以先看看下面的常见问题，也可以直接联系我们。每一条消息我们都会读。" name="description"/><link href="https://bloomdayapp.com/support/zh/" rel="canonical"/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--green-900:#1a2e1a;--green-800:#2d4a2d;--green-700:#3d6b3d;--green-600:#4a8c4a;
+--green-500:#5ba65b;--green-400:#7bc47b;--green-300:#a3d9a3;--green-200:#c8eac8;
+--green-100:#e8f5e8;--green-50:#f4faf4;
+--sand-100:#faf7f2;--sand-200:#f0ebe2;--sand-300:#e5ddd0;
+--text-primary:#1a2e1a;--text-secondary:#4a5e4a;--text-muted:#7a8e7a;
+--radius:16px;--radius-lg:24px;--radius-xl:32px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Lora',serif;color:var(--text-primary);background:var(--sand-100);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:400}
+a{text-decoration:none;color:inherit}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(250,247,242,.85);border-bottom:1px solid rgba(0,0,0,.06)}
+nav .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .logo{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--green-800)}
+nav .nav-links{display:flex;gap:32px;align-items:center}
+nav .nav-links a{font-size:.9rem;font-weight:500;color:var(--text-secondary);transition:.2s}
+nav .nav-links a:hover{color:var(--green-600)}
+nav .back-btn{font-size:.85rem;font-weight:600;color:var(--green-800);background:var(--green-50);border:1px solid var(--green-200);padding:8px 20px;border-radius:100px;transition:.2s}
+nav .back-btn:hover{background:var(--green-100);border-color:var(--green-400)}
+
+.hero{padding:140px 0 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%,var(--green-100) 0%,transparent 70%);pointer-events:none}
+.hero .badge{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green-600);background:var(--green-100);padding:6px 16px;border-radius:100px;margin-bottom:20px;position:relative}
+.hero h1{font-size:clamp(2.8rem,6vw,4.5rem);line-height:1.1;color:var(--green-900);max-width:800px;margin:0 auto 24px;position:relative}
+.hero h1 em{font-style:normal;color:var(--green-600)}
+.hero p{font-size:1.1rem;color:var(--text-secondary);max-width:500px;margin:0 auto;line-height:1.7;position:relative}
+
+.content{max-width:800px;margin:0 auto;padding:72px 24px 120px}
+
+.faq-section{margin-bottom:72px}
+.faq-label{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-600);background:var(--green-100);padding:5px 14px;border-radius:100px;margin-bottom:28px}
+
+.faq-group{margin-bottom:48px}
+.faq-group-title{font-family:'Lora',serif;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;padding-left:4px}
+
+.faq-item{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);margin-bottom:8px;overflow:hidden;transition:.3s}
+.faq-item:hover{box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.faq-item.open{box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:18px 24px;font-family:'Lora',serif;font-size:.95rem;font-weight:600;color:var(--text-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:.2s}
+.faq-q:hover{color:var(--green-700)}
+.faq-arrow{width:28px;height:28px;border-radius:50%;background:var(--green-50);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s,background .3s;font-size:.75rem;color:var(--green-700)}
+.faq-item.open .faq-arrow{transform:rotate(180deg);background:var(--green-100)}
+.faq-a{font-size:.9rem;color:var(--text-secondary);line-height:1.75;padding:0 24px 20px;display:none}
+.faq-item.open .faq-a{display:block}
+
+.quick-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:72px}
+.quick-link{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);padding:24px;text-align:center;transition:.3s;cursor:pointer;text-decoration:none;color:inherit}
+.quick-link:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.06)}
+.quick-link .ql-icon{width:44px;height:44px;border-radius:50%;background:var(--green-100);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.1rem;color:var(--green-700)}
+.quick-link h4{font-family:'Lora',serif;font-size:.9rem;font-weight:600;margin-bottom:4px}
+.quick-link p{font-size:.8rem;color:var(--text-muted);line-height:1.5}
+
+.contact-card{background:var(--green-900);border-radius:var(--radius-xl);padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.contact-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(91,166,91,.12),transparent 60%);pointer-events:none}
+.contact-card h2{font-size:clamp(1.8rem,3vw,2.5rem);color:#fff;margin-bottom:12px;position:relative}
+.contact-card p{font-size:1rem;color:rgba(255,255,255,.55);max-width:420px;margin:0 auto 36px;line-height:1.7;position:relative}
+.contact-btn{display:inline-block;background:var(--green-400);color:var(--green-900);padding:16px 36px;border-radius:100px;font-weight:600;font-size:1rem;transition:.2s;position:relative}
+.contact-btn:hover{background:var(--green-300);transform:translateY(-2px)}
+.contact-sub{margin-top:20px;font-size:.8rem;color:rgba(255,255,255,.35);position:relative}
+
+footer{border-top:1px solid rgba(0,0,0,.06);padding:64px 0 40px;color:var(--text-secondary)}
+footer .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+footer h5{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--text-primary);margin-bottom:8px}
+footer p{font-size:.85rem;line-height:1.6;max-width:280px}
+footer .col h6{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:16px}
+footer .col a{display:block;font-size:.9rem;padding:4px 0;transition:.2s}
+footer .col a:hover{color:var(--green-600)}
+footer .bottom{max-width:1200px;margin:40px auto 0;padding:24px 24px 0;border-top:1px solid rgba(0,0,0,.06);font-size:.8rem;color:var(--text-muted);text-align:center}
+
+@media(max-width:900px){
+  .quick-links{grid-template-columns:1fr}
+  footer .inner{grid-template-columns:1fr 1fr}
+  nav .nav-links{display:none}
+}
+@media(max-width:600px){
+  .content{padding:56px 16px 80px}
+  footer .inner{grid-template-columns:1fr}
+  .contact-card{padding:40px 24px}
+}
+</style>
+<style id="lang-css">.lang-dd{position:relative}.lang-dd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.74rem;font-weight:600;letter-spacing:.04em;color:#3D6B4F;background:#E3ECE2;border-radius:100px;padding:.38rem .8rem;user-select:none}.lang-dd summary::-webkit-details-marker{display:none}.lang-dd summary svg{width:14px;height:14px}.lang-dd summary .chev{width:10px;height:10px;transition:transform .2s}.lang-dd[open] summary .chev{transform:rotate(180deg)}.lang-dd ul{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;max-height:70vh;overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #c8eac8;border-radius:16px;box-shadow:0 18px 40px rgba(20,50,30,.16);z-index:300}.lang-dd li a{display:flex;justify-content:space-between;gap:14px;font-size:.9rem!important;font-weight:500!important;padding:9px 12px;border-radius:10px;color:#1a2e1a!important;white-space:nowrap}.lang-dd li a small{font-size:.66rem;letter-spacing:.06em;color:#7a8e7a;font-weight:600}.lang-dd li a:hover{background:#f4faf4}.lang-dd li a.on{background:#2d4a2d;color:#fff!important}.lang-dd li a.on small{color:rgba(255,255,255,.7)}@media(max-width:700px){nav .back-btn{padding:6px 12px!important;font-size:.8rem!important}.lang-dd summary{padding:.34rem .6rem}.links{gap:.55rem!important}}@media(max-width:900px){nav .nav-links{display:flex!important;gap:10px}nav .nav-links>a:not(.back-btn){display:none}}</style><link href="https://bloomdayapp.com/support/" hreflang="en" rel="alternate"/><link href="https://bloomdayapp.com/support/tr/" hreflang="tr" rel="alternate"/><link href="https://bloomdayapp.com/support/es/" hreflang="es" rel="alternate"/><link href="https://bloomdayapp.com/support/fr/" hreflang="fr" rel="alternate"/><link href="https://bloomdayapp.com/support/de/" hreflang="de" rel="alternate"/><link href="https://bloomdayapp.com/support/it/" hreflang="it" rel="alternate"/><link href="https://bloomdayapp.com/support/pt/" hreflang="pt" rel="alternate"/><link href="https://bloomdayapp.com/support/ru/" hreflang="ru" rel="alternate"/><link href="https://bloomdayapp.com/support/ja/" hreflang="ja" rel="alternate"/><link href="https://bloomdayapp.com/support/ko/" hreflang="ko" rel="alternate"/><link href="https://bloomdayapp.com/support/zh/" hreflang="zh" rel="alternate"/><link href="https://bloomdayapp.com/support/zh-tw/" hreflang="zh-TW" rel="alternate"/><link href="https://bloomdayapp.com/support/th/" hreflang="th" rel="alternate"/><link href="https://bloomdayapp.com/support/" hreflang="x-default" rel="alternate"/></head>
+<body>
+<nav>
+<div class="inner">
+<a class="logo" href="/">BloomDay</a>
+<div class="nav-links">
+<a href="/guide/zh/">使用指南</a>
+<a href="/privacy/">隐私</a>
+<details class="lang-dd"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>ZH<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg></summary><ul><li><a href="/support/zh/" hreflang="en" lang="en">English<small>EN</small></a></li><li><a href="/support/tr/" hreflang="tr" lang="tr">Türkçe<small>TR</small></a></li><li><a href="/support/es/" hreflang="es" lang="es">Español<small>ES</small></a></li><li><a href="/support/fr/" hreflang="fr" lang="fr">Français<small>FR</small></a></li><li><a href="/support/de/" hreflang="de" lang="de">Deutsch<small>DE</small></a></li><li><a href="/support/it/" hreflang="it" lang="it">Italiano<small>IT</small></a></li><li><a href="/support/pt/" hreflang="pt" lang="pt">Português<small>PT</small></a></li><li><a href="/support/ru/" hreflang="ru" lang="ru">Русский<small>RU</small></a></li><li><a href="/support/ja/" hreflang="ja" lang="ja">日本語<small>JA</small></a></li><li><a href="/support/ko/" hreflang="ko" lang="ko">한국어<small>KO</small></a></li><li><a href="/support/zh/" hreflang="zh" lang="zh" class="on">简体中文<small>ZH</small></a></li><li><a href="/support/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文<small>ZH-TW</small></a></li><li><a href="/support/th/" hreflang="th" lang="th">ไทย<small>TH</small></a></li></ul></details><a class="back-btn" href="/">返回首页</a>
+</div>
+</div>
+</nav>
+<div class="hero">
+<span class="badge">支持</span>
+<h1>我们在这里，帮你的花园<em>茁壮成长</em></h1>
+<p>可以先看看下面的常见问题，也可以直接联系我们。每一条消息我们都会读。</p>
+</div>
+<div class="content">
+<!-- Quick links -->
+<!-- FAQ -->
+<div class="faq-section">
+<span class="faq-label">常见问题</span>
+<!-- Tasks & Seeds -->
+<div class="faq-group">
+<div class="faq-group-title">任务与种子</div>
+<div class="faq-item">
+<button class="faq-q">怎样获得种子？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">每完成一个任务可获得 2 颗种子，在时间窗口内完成再 +1，专注模式下再 +1。完整完成一次专注，+3；每日挑战 +3 到 +10；每个成就 +5；植物完全开花 +20。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">连续记录是怎么运作的？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">每天至少完成一个任务，就能保住连续记录。漏掉一天会重新开始；如果你有韧性令牌，BloomDay 会提示你恢复。连续 7、14、30、100 天时会获得令牌，植物每次完全开花时也会获得。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">什么是每日挑战？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">每天早上，任务列表顶部会出现一个挑战，比如完成 2 个、3 个或 5 个任务，中午前完成一个任务，给植物浇水，或者清空当天所有任务。达成后卡片会变绿，种子立刻到账。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">可以设置重复任务吗？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">可以。添加任务时，选择每天、工作日、每周、每两周、每月，也可以在日历上直接选具体日期。每一天的完成情况单独记录。向左滑动重复任务并点“停止”，就能把它变回一次性任务。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">删除的任务能恢复吗？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">删除的任务无法恢复。如果某个任务之后可能还要做，请用推迟，不要删除。向左滑动任务并点“稍后”，就能把它推到未来的某一天。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">可以用语音添加任务吗？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">可以。在添加任务页面或日记里点击麦克风，直接说话就行。BloomDay 使用手机自带的语音识别，并从你说的话里识别日期和时间，应用的 13 种语言都支持。语音输入对所有人免费。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">Notion 同步是怎么工作的？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">打开设置，在集成里找到 Notion，登录并选择一个任务数据库。它里面的任务会出现在 BloomDay；你在 BloomDay 里完成一个任务，Notion 里也会同步打勾。你可以随时在同一个页面断开连接。</div>
+</div>
+</div>
+<!-- Plants & Garden -->
+<div class="faq-group">
+<div class="faq-group-title">植物与花园</div>
+<div class="faq-item">
+<button class="faq-q">植物是怎么生长的？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">植物靠浇水生长。完成任务赚取种子，用种子购买植物，浇水让它们长大。每个品种的生长速度不同。植物完全开花时，你会获得 +20 种子和一枚韧性令牌。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">植物的心情是什么意思？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">植物会通过状态告诉你它多久没浇水了。精神饱满（今天）、开心（漏了 1 天）、口渴（2 天）、蔫了（3 天）、告急（4 天或更久）。植物不会死。告急的植物，浇水后马上就能恢复。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">一共有多少种植物？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">超过 200 种手绘植物，分布在三种环境中：室内（观叶植物）、花园（花卉和树木）和菜园（蔬菜和香草）。免费账户从入门品种开始。订阅方案和合集会加入高级品种、稀有品种、矮生果树和传统蔬菜。</div>
+</div>
+</div>
+<!-- Focus & Features -->
+<div class="faq-group">
+<div class="faq-group-title">专注与功能</div>
+<div class="faq-item">
+<button class="faq-q">什么是专注模式？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">全屏计时的专注时段。可以选 25、45、60 或 90 分钟，再从 18 种环境音里选一个。一株会呼吸的植物陪着你。完整完成可获得 +3 种子，中途想离开时，BloomDay 会先问你一声。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">什么是时间胶囊？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">给未来的自己写一封信，封存在一株植物里。植物完全开花之前它一直锁着，开花后会自动打开。免费账户最多保存 3 个胶囊，订阅方案则不限数量。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">什么是 BloomDay 日记？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">一本记录日子的笔记本。从空白页或日、周、月、习惯模板开始写，然后用黏土贴纸、和纸胶带、你赚来的印章和当天的心情吉祥物来装饰页面。页面可以导出为 PDF。免费账户可保留 3 页，使用 15 款贴纸。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">什么是 Journal Kit？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">一次性购买，无论你是什么方案，都能永久解锁所有日记贴纸。现成的模板套装仍包含在 Bloom、Forest 和 Eden 方案里。Eden 和终身版用户已经拥有这套 Kit。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">什么是 Bloom Board？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">用黏土图钉做成的愿景板。把目标、想去的地方和小小的慰藉摆在板上，再导出成图片分享。免费账户有一组入门图钉，这块板也能作为小组件放在主屏幕上。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">谁能看到我的心情吉祥物？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">只有你。你选的吉祥物只保存在手机里，不会发送到分析服务，不会备份，也不会同步，第二天就会恢复为平静的样子。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">什么是成就？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">一共有 58 枚徽章：48 个成就，涵盖任务、连续记录、花园、浇水、种子和特别时刻，再加上 10 个植物合集。每个成就解锁时 +5 种子，完成一个合集可获得种子、一枚徽章和一件装饰。所有徽章都能在“成就”里查看。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">什么是韧性令牌？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">BloomDay 里最稀有的东西，用钱买不到。连续 7、14、30、100 天时各得一枚，植物每次完全开花也得一枚，最多可持有 10 枚。一枚令牌可以恢复中断的连续记录。</div>
+</div>
+</div>
+<!-- Account & Billing -->
+<div class="faq-group">
+<div class="faq-group-title">账户与付费</div>
+<div class="faq-item">
+<button class="faq-q">怎样取消订阅？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">订阅由你购买时所用的商店管理。在 iPhone 上，打开设置，点你的名字，再点订阅，选择 BloomDay，点取消订阅。在 Android 上，打开 Google Play，点个人资料，再点付款和订阅，然后点订阅。你的方案会保持有效，直到当前周期结束。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">有一次性购买的选项吗？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">有。Eden 也提供一次性买断的终身版。主题合集、全部合集套装和 Journal Kit 同样是一次性购买。换手机时，在方案页面点“恢复购买”即可。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">删除应用会怎么样？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">你的数据保存在手机里；登录期间，BloomDay 还会保留一份与账户绑定的私人备份。重新安装并用同一个账户登录，花园和进度就会回来。你的心情选择从不包含在这份备份里。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">怎样删除我的账户？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">进入设置，滑到最底部，点“删除账户”。这会删除你的云端备份、移除账户，并清除这部手机上的数据，而且无法撤销。你也可以给我们发邮件，我们帮你删除。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">我的花园能转到新手机上吗？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">可以。在新手机上用同一个账户登录，花园、任务、日记和进度就会回来。同一个账户会让 iPhone、iPad、Mac 和 Android 上的 BloomDay 保持同步，你也可以随时在设置里点“立即同步”。</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">BloomDay 支持哪些语言？ <span class="faq-arrow">↓</span></button>
+<div class="faq-a">BloomDay 支持 13 种语言：英语、土耳其语、西班牙语、法语、德语、意大利语、葡萄牙语、俄语、日语、韩语、简体中文、繁体中文和泰语。植物名称、植物冷知识、成就、日记和通知都包含在内。你可以随时在设置里切换语言。</div>
+</div>
+</div>
+</div>
+<!-- Contact card -->
+<div class="contact-card">
+<h2>还需要帮助吗？</h2>
+<p>每条消息我们都会读，通常会在 24 小时内回复。再小的问题都欢迎。</p>
+<a class="contact-btn" href="mailto:bloomday.app@icloud.com">给我们发消息</a>
+<div class="contact-sub">bloomday.app@icloud.com</div>
+</div>
+</div>
+<footer>
+<div class="inner">
+<div>
+<h5>BloomDay</h5>
+<p>与你一起成长的效率。把每一个完成的任务变成一株鲜活的植物。</p>
+</div>
+<div class="col">
+<h6>产品</h6>
+<a href="/#features">功能</a>
+<a href="/#download">下载</a>
+</div>
+<div class="col">
+<h6>资源</h6>
+<a href="/guide/zh/">使用指南</a>
+<a href="/support/zh/">支持</a>
+<a href="/press/">媒体</a>
+<a href="/privacy/">隐私政策</a>
+</div>
+<div class="col">
+<h6>关注我们</h6>
+<a href="https://instagram.com/bloomday.app" target="_blank">Instagram</a>
+<a href="mailto:bloomday.app@icloud.com">联系我们</a>
+</div>
+</div>
+<div class="bottom">© 2026 BloomDay。保留所有权利。</div>
+</footer>
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+<script>(function(){try{localStorage.setItem('bloomday_lang',document.documentElement.lang)}catch(e){}document.addEventListener('click',function(e){document.querySelectorAll('.lang-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});document.querySelectorAll('.lang-dd li a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('bloomday_lang',a.getAttribute('hreflang'))}catch(e){}})});if(!document.referrer||document.referrer.indexOf(location.host)<0){try{if(!sessionStorage.getItem('bd_langredir')){sessionStorage.setItem('bd_langredir','1');}}catch(e){}}})();</script></body>
+</html>
