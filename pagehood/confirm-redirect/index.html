@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pagehood</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&family=Gochi+Hand&display=swap" rel="stylesheet"><style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--paper:#FBF4E6;--sheet:#FFFDF7;--kraft:#D9BF96;--ink:#2A211C;--ink2:#6B5D50;--line:#E4D6BC;--sand:#EBDFC9;--blue:#2D4BA6;--navy:#222A4D;--mustard:#EBBB4F;--sage:#93AB7C;--red:#DB4529}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Gloock',Georgia,serif;font-weight:400;line-height:1.15}
+a{color:inherit}
+.hand{font-family:'Gochi Hand',cursive}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,244,230,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1040px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+nav .logo{font-family:'Gloock',serif;font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .logo img{width:30px;height:30px;border-radius:8px}
+nav .links{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+nav .links a{text-decoration:none;color:var(--ink2)}nav .links a:hover,nav .links a.on{color:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.tape{display:inline-block;width:88px;height:24px;background:rgba(147,171,124,.85);transform:rotate(-3deg);margin-bottom:-12px;position:relative;z-index:2}
+.hero{padding:72px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:20px}
+.hero p.lead{font-size:1.15rem;color:var(--ink2);max-width:30em;margin-bottom:28px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:15px 30px;border-radius:12px;box-shadow:0 5px 0 #1d3377;border:1.5px dashed rgba(255,255,255,.55);outline:3px solid var(--blue);outline-offset:-3px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--ink);outline:none}
+.note{font-size:.88rem;color:var(--ink2);margin-top:14px}
+.shot{position:relative;justify-self:center}
+.shot img{width:100%;max-width:330px;border-radius:30px;border:8px solid var(--ink);box-shadow:0 24px 50px rgba(42,33,28,.22);display:block;transform:rotate(2deg)}
+.shot .tape{position:absolute;top:-10px;left:50%;margin-left:-44px}
+section{padding:64px 0}
+section h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:14px}
+section .sub{color:var(--ink2);max-width:36em;margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 3px 0 var(--line)}
+.card h3{font-size:1.3rem;margin-bottom:8px}.card p{color:var(--ink2);font-size:.97rem}
+.rows{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
+.rows figure img{width:100%;border-radius:22px;border:6px solid var(--ink);display:block}
+.rows figcaption{margin-top:14px;font-size:.95rem;color:var(--ink2)}
+.rows figcaption b{display:block;color:var(--ink);font-family:'Gloock',serif;font-weight:400;font-size:1.2rem;margin-bottom:2px}
+.band{background:var(--navy);color:#F6EBDD}.band h2{color:#fff}.band .sub{color:#c9cde6}
+.band .cards .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:none}.band .card p{color:#c9cde6}
+.price{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:640px}
+.price .card .big{font-family:'Gloock',serif;font-size:2.4rem;margin:6px 0}
+.price .card.best{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--ink2);font-size:.9rem}
+footer .in{max-width:1040px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none;margin-right:20px}footer a:hover{color:var(--ink)}
+.doc{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.doc h1{font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:10px}
+.doc .meta{color:var(--ink2);font-size:.9rem;margin-bottom:36px}
+.doc h2{font-size:1.5rem;margin:38px 0 10px}
+.doc p{margin-bottom:14px;color:#3f342c}
+.doc a{color:var(--blue);text-underline-offset:3px}
+.faq details{background:var(--sheet);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;padding:18px 0;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:1.3rem;line-height:1;color:var(--ink2)}
+.faq details[open] summary::after{content:'\2212'}
+.faq details p{padding-bottom:18px;color:#3f342c}
+.contact{background:var(--sheet);border:1.5px dashed var(--kraft);border-radius:14px;padding:28px;margin:40px 0}
+.redir{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.redir .box{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:44px 30px;max-width:400px;width:100%;text-align:center;box-shadow:0 4px 0 var(--line)}
+.redir h1{font-size:1.7rem;margin:18px 0 10px}.redir p{color:var(--ink2);font-size:.97rem}
+.redir .logo{font-family:'Gloock',serif;font-size:1.7rem}
+.redir .btn{margin-top:26px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:36px;padding-top:44px}.cards,.rows{grid-template-columns:1fr}.price{grid-template-columns:1fr}nav .links{gap:16px}}
+</style></head><body><div class="redir"><div class="box"><div class="logo">Pagehood</div><h1 id="t">Email confirmed</h1><p id="s">Taking you back to the app.</p><a class="btn" id="b" style="display:none" href="#">Open Pagehood</a><p id="n" style="margin-top:22px;font-size:.85rem"></p></div></div>
+<script>(function(){var raw=location.hash.substring(1)||location.search.substring(1);var t=document.getElementById('t'),s=document.getElementById('s');if(!raw){s.textContent="Your email is confirmed. You can sign in from the app.";return}
+var p={};raw.split('&').forEach(function(x){var i=x.indexOf('=');if(i>0)p[decodeURIComponent(x.slice(0,i))]=decodeURIComponent(x.slice(i+1).replace(/\+/g,' '))});
+var q=[];['code','access_token','refresh_token','error','error_description'].forEach(function(k){if(p[k])q.push(k+'='+encodeURIComponent(p[k]))});
+var link='pagehood://confirm-redirect?'+q.join('&');window.location.replace(link);
+setTimeout(function(){if(p.error||p.error_description){t.textContent='This link has expired';s.textContent='Request a new one from the app.'}else{s.textContent='Tap below to open the app.'}var b=document.getElementById('b');b.href=link;b.style.display='inline-block';document.getElementById('n').textContent="Open Pagehood and sign in with your email and password."},1500)})();</script></body></html>
