@@ -17,7 +17,9 @@
           "/pagehood/confirm-redirect",
           "/pagehood/confirm-redirect/*",
           "/pagehood/reset-redirect",
-          "/pagehood/reset-redirect/*"
+          "/pagehood/reset-redirect/*",
+          "/pagehood/u",
+          "/pagehood/u/*"
         ]
       }
     ]
