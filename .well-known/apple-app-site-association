@@ -10,6 +10,15 @@
           "/reset-redirect",
           "/reset-redirect/*"
         ]
+      },
+      {
+        "appID": "42YH4BW3AZ.com.pagehood.app",
+        "paths": [
+          "/pagehood/confirm-redirect",
+          "/pagehood/confirm-redirect/*",
+          "/pagehood/reset-redirect",
+          "/pagehood/reset-redirect/*"
+        ]
       }
     ]
   }
