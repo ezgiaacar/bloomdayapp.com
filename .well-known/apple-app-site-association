@@ -18,6 +18,8 @@
           "/pagehood/confirm-redirect/*",
           "/pagehood/reset-redirect",
           "/pagehood/reset-redirect/*",
+          "/pagehood/email-change-redirect",
+          "/pagehood/email-change-redirect/*",
           "/pagehood/u",
           "/pagehood/u/*"
         ]
