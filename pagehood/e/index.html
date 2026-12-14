@@ -15,23 +15,37 @@ body{min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.55 'F
 .brand{font:400 22px 'Gloock',serif;color:var(--ink);text-decoration:none}
 h1{font:400 30px/1.2 'Gloock',serif;text-align:center;margin:28px 0 6px;max-width:var(--w)}
 .sub{color:var(--ink2);text-align:center;max-width:var(--w)}
-.stage{width:var(--w);margin-top:56px;position:relative;perspective:1200px}
-.env{width:100%;aspect-ratio:1.5;position:relative;border:0;background:none;cursor:pointer;display:block;font:inherit;color:inherit}
-.env>*{position:absolute;pointer-events:none}
+.stage{width:var(--w);margin-top:56px;position:relative;height:calc(var(--w)/1.5);transition:height .62s cubic-bezier(.65,0,.35,1),margin .62s}
+.env{width:100%;height:calc(var(--w)/1.5);position:absolute;left:0;top:0;border:0;background:none;cursor:pointer;display:block;font:inherit;color:inherit;perspective:900px}
+.env:focus-visible{outline:2px solid var(--cobalt);outline-offset:6px;border-radius:8px}
+.env>*,.shell,.shell>*{position:absolute;pointer-events:none}
+.shell{width:100%;height:calc(var(--w)/1.5);left:0;top:0;perspective:900px}
 .back{inset:0;background:var(--kraft2);border-radius:6px;box-shadow:0 18px 38px rgba(58,36,16,.25)}
-.front{inset:0;background:var(--kraft);border-radius:6px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
-.flap{left:0;right:0;top:0;height:60%;background:#D2B383;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:4}
-.stamp{right:6%;bottom:8%;width:19%;aspect-ratio:.82;background:var(--sheet);border:4px dotted var(--kraft);padding:3px;z-index:5;transform:rotate(4deg);box-shadow:0 2px 6px rgba(58,36,16,.2)}
-.stamp img{width:100%;height:100%;object-fit:contain}
-.mark{right:21%;bottom:10%;width:21%;aspect-ratio:1;border:1.5px solid rgba(42,33,28,.55);border-radius:50%;z-index:6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:rgba(42,33,28,.7);text-align:center;line-height:1.2;transform:rotate(-12deg)}
-.to{left:7%;bottom:12%;z-index:5;font:400 clamp(20px,6vw,26px) 'Gochi Hand',cursive;text-align:left;max-width:48%}
-.letter{position:static;width:var(--w);background:var(--sheet);padding:8px;box-shadow:0 18px 38px rgba(58,36,16,.25);transform:translateY(40px) rotate(-.6deg);opacity:0;transition:transform .8s ease,opacity .8s ease;display:none}
-.letter img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
-.open .flap{transform:rotateX(178deg);z-index:1}
-.shown .env{display:none}.shown .letter{display:block}.shown .letter.in{opacity:1;transform:rotate(-.6deg)}
-.shown{margin-top:28px}
-.note{font:400 22px/1.35 'Gochi Hand',cursive;text-align:center;max-width:var(--w);margin-top:18px}
-.btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:12px;margin-top:26px}
+.front{inset:0;background:var(--kraft);border-radius:0 0 6px 6px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.pocket{inset:0;background:#CFB183;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.flap{left:0;right:0;top:0;height:60%;background:#D2B383;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top}
+.flap.in{background:#BE9A66;opacity:0}
+.seal{left:44%;width:12%;aspect-ratio:1;top:calc(60% - 9%);border-radius:50%;background:var(--tomato);box-shadow:inset 0 0 0 4px #C0381F}
+.stamp{right:6%;bottom:9%;width:17%;aspect-ratio:.82;background:var(--sheet);border:3px dotted var(--kraft);padding:2px;transform:rotate(4deg);box-shadow:0 2px 6px rgba(58,36,16,.2)}
+.stamp img,.stuck img{width:100%;height:100%;object-fit:contain}
+.mark{right:23%;bottom:11%;width:19%;aspect-ratio:1;border:1.5px solid rgba(42,33,28,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:rgba(42,33,28,.7);text-align:center;line-height:1.2;transform:rotate(-12deg)}
+.to{left:7%;bottom:11%;font:400 clamp(20px,6vw,26px) 'Gochi Hand',cursive;text-align:left;max-width:46%}
+.fold{position:absolute;left:8%;width:84%;top:0;height:calc(var(--w)/1.5*.78);background:repeating-linear-gradient(180deg,transparent 0 27px,#EADFC8 27px 28px),var(--sheet);border-radius:3px;box-shadow:0 2px 8px rgba(58,36,16,.18);opacity:0;transform-origin:center}
+.letter{position:absolute;left:0;top:0;width:100%;height:var(--ph);perspective:1400px;pointer-events:none}
+.half{position:absolute;left:0;width:100%;height:calc(var(--ph)/2);opacity:0;filter:drop-shadow(0 12px 18px rgba(58,36,16,.18))}
+.half i{position:absolute;inset:0;background:var(--sheet);overflow:hidden}
+.half img{position:absolute;left:8px;width:calc(100% - 16px);height:calc(var(--ph) - 16px);object-fit:cover;display:block}
+.top img{top:8px}
+.bottom{top:calc(var(--ph)/2);transform-origin:top;transform:rotateX(180deg)}
+.bottom img{top:calc(8px - var(--ph)/2)}
+.bottom em{position:absolute;inset:0;background:#F4EAD5}
+.crease{position:absolute;left:0;right:0;top:calc(var(--ph)/2);height:1px;background:rgba(42,33,28,.1);opacity:0}
+.stuck{position:absolute;top:-14px;right:-10px;width:52px;height:62px;background:var(--sheet);border:3px dotted var(--kraft);padding:2px;box-shadow:0 2px 6px rgba(58,36,16,.22);opacity:0;transform:rotate(8deg)}
+.opened{margin-top:34px;transition:margin .62s}
+.note{position:relative;background:var(--sheet);padding:16px 24px 12px;font:400 23px/1.35 'Gochi Hand',cursive;text-align:center;max-width:var(--w);margin-top:26px;box-shadow:0 8px 20px rgba(58,36,16,.18);transform:rotate(1.4deg)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:58px;height:18px;margin-left:-29px;background:rgba(235,187,79,.65);transform:rotate(-5deg)}
+.btn{position:relative;z-index:5;display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:12px;margin-top:26px}
+.get{position:relative;z-index:5;color:var(--cobalt);font-size:14px;font-weight:600;margin-top:16px;text-align:center;max-width:var(--w)}
 .quiet{background:none;border:0;color:var(--ink2);font:inherit;font-size:13px;text-decoration:underline;margin-top:22px;cursor:pointer}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -42,50 +56,84 @@ h1{font:400 30px/1.2 'Gloock',serif;text-align:center;margin:28px 0 6px;max-widt
 <h1 id="title" aria-live="polite">&nbsp;</h1>
 <p class="sub" id="sub"></p>
 <div class="stage" id="stage" hidden>
+  <div class="shell" id="shellBack"><span class="back"></span><span class="flap in" id="flapIn"></span></div>
+  <div class="fold" id="fold"></div>
   <button class="env" id="env" type="button">
-    <span class="back"></span><span class="flap"></span><span class="front"></span>
+    <span class="front"></span><span class="pocket"></span>
     <span class="to" id="to"></span><span class="mark" id="mark"></span><span class="stamp"><img id="stamp" alt=""></span>
+    <span class="flap" id="flap"></span><span class="seal" id="seal"></span>
   </button>
-  <div class="letter" id="letter"><img id="page" alt=""></div>
+  <div class="letter" id="letter" hidden>
+    <div class="half top" id="top"><i><img id="page" alt=""></i></div>
+    <div class="half bottom" id="bottom"><i><img id="page2" alt=""></i><em id="verso"></em></div>
+    <span class="crease" id="crease"></span><span class="stuck" id="stuck"><img id="stuckImg" alt=""></span>
+  </div>
 </div>
 <p class="note" id="note" hidden></p>
 <a class="btn" id="reply" href="https://apps.apple.com/app/id6843282905" hidden></a>
+<a class="get" id="get" href="https://apps.apple.com/app/id6843282905" hidden></a>
 <button class="quiet" id="report" type="button" hidden></button>
 <script>
 (function(){
   var API='https://fwwhejksltotobswykel.supabase.co/functions/v1/envelope';
   var L={
-    en:{wait:'Fetching your envelope',forYou:'An envelope from {n}',tap:'Tap to open it',sealed:'Opens on {d}',sealedSub:'{n} sealed this one. Keep the link and come back then.',gone:'This envelope is gone',goneSub:'It was taken back, or its time ran out.',reply:'Write back on Pagehood',report:'Report this envelope',ask:'Report this envelope and close it?',thanks:'Thank you. We will look at it.',you:'for you',fail:'Could not reach the post office. Try again in a moment.',opened:'From {n}'},
-    tr:{wait:'Zarfın getiriliyor',forYou:'{n} sana bir zarf gönderdi',tap:'Açmak için dokun',sealed:'{d} günü açılacak',sealedSub:'{n} bu zarfı mühürledi. Linki sakla, o gün yine gel.',gone:'Bu zarf artık yok',goneSub:'Geri alınmış ya da süresi dolmuş.',reply:'Pagehood’da cevap yaz',report:'Bu zarfı bildir',ask:'Zarfı bildirip kapatalım mı?',thanks:'Teşekkürler. İnceleyeceğiz.',you:'sana',fail:'Postaneye ulaşılamadı. Birazdan yeniden dene.',opened:'{n} gönderdi'}
+    en:{wait:'Fetching your envelope',forYou:'An envelope from {n}',tap:'Tap to open it',sealed:'Opens on {d}',sealedSub:'{n} sealed this one. Keep the link and come back then.',gone:'This envelope is gone',goneSub:'It was taken back, or its time ran out.',reply:'Write back on Pagehood',get:'No app yet? Get it on the App Store',report:'Report this envelope',ask:'Report this envelope and close it?',thanks:'Thank you. We will look at it.',you:'for you',fail:'Could not reach the post office. Try again in a moment.',opened:'From {n}'},
+    tr:{wait:'Zarfın getiriliyor',forYou:'{n} sana bir zarf gönderdi',tap:'Açmak için dokun',sealed:'{d} günü açılacak',sealedSub:'{n} bu zarfı mühürledi. Linki sakla, o gün yine gel.',gone:'Bu zarf artık yok',goneSub:'Geri alınmış ya da süresi dolmuş.',reply:'Pagehood’da cevap yaz',get:'Uygulama sende yok mu? App Store’dan indir',report:'Bu zarfı bildir',ask:'Zarfı bildirip kapatalım mı?',thanks:'Teşekkürler. İnceleyeceğiz.',you:'sana',fail:'Postaneye ulaşılamadı. Birazdan yeniden dene.',opened:'{n} gönderdi'}
   };
   var lang=(navigator.language||'en').slice(0,2); var T=L[lang]||L.en; document.documentElement.lang=L[lang]?lang:'en';
   var $=function(i){return document.getElementById(i)};
   var token=new URLSearchParams(location.search).get('t')||'';
   function say(t,s){$('title').textContent=t;$('sub').textContent=s||''}
   function call(extra){var b={token:token};for(var k in extra)b[k]=extra[k];return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-  function gone(sub){$('stage').hidden=true;$('note').hidden=true;$('report').hidden=true;say(T.gone,sub||T.goneSub)}
+  function gone(sub){$('stage').hidden=true;$('note').hidden=true;$('letter').hidden=true;$('report').hidden=true;say(T.gone,sub||T.goneSub)}
+  function open(d){
+    var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var W=$('stage').offsetWidth,eh=W/1.5,ph=(W-16)*1.25+16,fh=eh*.78,low=ph-eh;
+    var root=$('stage').style;root.setProperty('--ph',ph+'px');
+    $('letter').hidden=false;$('env').disabled=true;
+    function go(id,frames,at,dur,ease){var el=typeof id==='string'?$(id):id;return el.animate(frames,{delay:calm?0:at,duration:calm?1:dur,easing:ease||'cubic-bezier(.65,0,.35,1)',fill:'forwards'})}
+    function y(v,extra){return 'translateY('+v+'px)'+(extra||'')}
+    var T0=80,flapAt=T0+260,riseAt=flapAt+640,morphAt=riseAt+1270,unfoldAt=morphAt+560,endAt=unfoldAt+760;
+    go('seal',[{transform:'scale(1)',opacity:1},{transform:'scale(1.25)',opacity:1,offset:.4},{transform:'scale(1.7)',opacity:0}],T0,280,'ease-out');
+    setTimeout(function(){root.height=ph+'px';$('stage').classList.add('opened')},calm?0:flapAt);
+    go('flap',[{transform:'rotateX(0)',opacity:1},{opacity:1,offset:.499},{opacity:0,offset:.5},{transform:'rotateX(180deg)',opacity:0}],flapAt,620);
+    go('flapIn',[{transform:'rotateX(0)',opacity:0},{opacity:0,offset:.499},{opacity:1,offset:.5},{transform:'rotateX(180deg)',opacity:1}],flapAt,620);
+    [$('env'),$('shellBack')].forEach(function(el){
+      var down=go(el,[{transform:y(0)},{transform:y(low)}],flapAt,620);
+      down.finished.then(function(){go(el,[{transform:y(low),opacity:1},{opacity:0,offset:.75},{transform:y(low+48),opacity:0}],calm?0:morphAt-flapAt-620,560)});
+    });
+    var inside=low+eh*.16,out=low-fh*.86;
+    var up=go('fold',[{transform:y(inside,' rotate(0deg)'),opacity:1},{transform:y((inside+out)/2,' rotate(-2.5deg)'),opacity:1},{transform:y(out,' rotate(0deg)'),opacity:1}],riseAt,1050,'cubic-bezier(.3,.9,.3,1)');
+    up.finished.then(function(){go('fold',[{transform:y(out,' scale(1,1)'),opacity:1},{opacity:1,offset:.96},{transform:y((ph/2-fh)/2,' scale('+(1/.84)+','+(ph/2/fh)+')'),opacity:0}],calm?0:220,560)});
+    ['top','bottom'].forEach(function(id){go(id,[{opacity:0},{opacity:1}],morphAt+525,30,'linear')});
+    go('bottom',[{transform:'rotateX(180deg)'},{transform:'rotateX(0deg)'}],unfoldAt,760);
+    go('verso',[{opacity:1},{opacity:1,offset:.499},{opacity:0,offset:.5},{opacity:0}],unfoldAt,760);
+    go('crease',[{opacity:0},{opacity:1}],endAt,200);
+    go('stuck',[{opacity:0,transform:'scale(1.9) rotate(8deg)'},{opacity:1,offset:.25},{opacity:1,transform:'scale(1) rotate(8deg)'}],endAt,420,'cubic-bezier(.3,1.5,.5,1)');
+    setTimeout(function(){
+      say(T.opened.replace('{n}',d.from),'');
+      var n=$('note');n.textContent=d.note||d.from;n.hidden=false;
+      go(n,[{opacity:0,transform:'translateY(-26px) rotate(1.4deg)'},{opacity:1,transform:'translateY(0) rotate(1.4deg)'}],0,460,'cubic-bezier(.3,1.4,.5,1)');
+      $('report').hidden=false;
+    },calm?0:endAt+160);
+  }
   say(T.wait);
-  $('reply').textContent=T.reply;$('report').textContent=T.report;
+  $('reply').textContent=T.reply;$('get').textContent=T.get;
+  // On an iPhone the button opens a fresh page inside the app. Elsewhere it goes to the store.
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios)$('reply').href='pagehood://today';$('report').textContent=T.report;
   call().then(function(d){
     if(d.state==='gone')return gone();
     var day=new Date(d.opensAt).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
     var short=new Date(d.opensAt).toLocaleDateString(undefined,{day:'numeric',month:'short'});
-    $('stamp').src='stamps/'+d.stamp+'.png';$('mark').textContent=short;$('to').textContent=T.you;
-    $('stage').hidden=false;$('reply').hidden=false;
+    $('stamp').src=$('stuckImg').src='stamps/'+d.stamp+'.png';$('mark').textContent=short;$('to').textContent=T.you;
+    $('stage').hidden=false;$('reply').hidden=false;$('get').hidden=!ios;
     if(d.state==='sealed'){say(T.sealed.replace('{d}',day),T.sealedSub.replace('{n}',d.from));$('env').disabled=true;return}
     say(T.forYou.replace('{n}',d.from),T.tap);
     $('env').setAttribute('aria-label',T.tap);
-    var img=new Image();img.src=d.image;
-    $('env').addEventListener('click',function(){
-      $('stage').classList.add('open');
-      setTimeout(function(){
-        $('page').src=d.image;$('page').alt=T.opened.replace('{n}',d.from);$('stage').classList.add('shown');
-        requestAnimationFrame(function(){requestAnimationFrame(function(){$('letter').classList.add('in')})});
-        say(T.opened.replace('{n}',d.from),'');
-        if(d.note){$('note').textContent=d.note;$('note').hidden=false}
-        $('report').hidden=false;
-      },750);
-    },{once:true});
+    var ready=new Promise(function(ok){var img=new Image();img.onload=img.onerror=ok;img.src=d.image});
+    $('page').src=$('page2').src=d.image;$('page').alt=T.opened.replace('{n}',d.from);
+    $('env').addEventListener('click',function(){ready.then(function(){open(d)})},{once:true});
     $('report').addEventListener('click',function(){if(confirm(T.ask))call({report:true}).then(function(){gone(T.thanks)}).catch(function(){say(T.fail)})});
   }).catch(function(){say(T.fail)});
 })();
