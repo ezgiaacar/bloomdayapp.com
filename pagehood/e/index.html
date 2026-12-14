@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>An envelope for you · Pagehood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gloock&family=Gochi+Hand&display=swap">
+<style>
+:root{--paper:#FBF4E6;--sheet:#FFFDF7;--ink:#2A211C;--ink2:#6B5D50;--cobalt:#2F4BA8;--tomato:#D8452B;--kraft:#D9BD90;--kraft2:#C9A875;--w:min(88vw,380px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.55 'Figtree',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:36px 16px calc(36px + env(safe-area-inset-bottom));overflow-x:hidden}
+.brand{font:400 22px 'Gloock',serif;color:var(--ink);text-decoration:none}
+h1{font:400 30px/1.2 'Gloock',serif;text-align:center;margin:28px 0 6px;max-width:var(--w)}
+.sub{color:var(--ink2);text-align:center;max-width:var(--w)}
+.stage{width:var(--w);margin-top:56px;position:relative;perspective:1200px}
+.env{width:100%;aspect-ratio:1.5;position:relative;border:0;background:none;cursor:pointer;display:block;font:inherit;color:inherit}
+.env>*{position:absolute;pointer-events:none}
+.back{inset:0;background:var(--kraft2);border-radius:6px;box-shadow:0 18px 38px rgba(58,36,16,.25)}
+.front{inset:0;background:var(--kraft);border-radius:6px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:3}
+.flap{left:0;right:0;top:0;height:60%;background:#D2B383;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:4}
+.stamp{right:6%;bottom:8%;width:19%;aspect-ratio:.82;background:var(--sheet);border:4px dotted var(--kraft);padding:3px;z-index:5;transform:rotate(4deg);box-shadow:0 2px 6px rgba(58,36,16,.2)}
+.stamp img{width:100%;height:100%;object-fit:contain}
+.mark{right:21%;bottom:10%;width:21%;aspect-ratio:1;border:1.5px solid rgba(42,33,28,.55);border-radius:50%;z-index:6;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:rgba(42,33,28,.7);text-align:center;line-height:1.2;transform:rotate(-12deg)}
+.to{left:7%;bottom:12%;z-index:5;font:400 clamp(20px,6vw,26px) 'Gochi Hand',cursive;text-align:left;max-width:48%}
+.letter{position:static;width:var(--w);background:var(--sheet);padding:8px;box-shadow:0 18px 38px rgba(58,36,16,.25);transform:translateY(40px) rotate(-.6deg);opacity:0;transition:transform .8s ease,opacity .8s ease;display:none}
+.letter img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.open .flap{transform:rotateX(178deg);z-index:1}
+.shown .env{display:none}.shown .letter{display:block}.shown .letter.in{opacity:1;transform:rotate(-.6deg)}
+.shown{margin-top:28px}
+.note{font:400 22px/1.35 'Gochi Hand',cursive;text-align:center;max-width:var(--w);margin-top:18px}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:12px;margin-top:26px}
+.quiet{background:none;border:0;color:var(--ink2);font:inherit;font-size:13px;text-decoration:underline;margin-top:22px;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="brand" href="/pagehood/">Pagehood</a>
+<h1 id="title" aria-live="polite">&nbsp;</h1>
+<p class="sub" id="sub"></p>
+<div class="stage" id="stage" hidden>
+  <button class="env" id="env" type="button">
+    <span class="back"></span><span class="flap"></span><span class="front"></span>
+    <span class="to" id="to"></span><span class="mark" id="mark"></span><span class="stamp"><img id="stamp" alt=""></span>
+  </button>
+  <div class="letter" id="letter"><img id="page" alt=""></div>
+</div>
+<p class="note" id="note" hidden></p>
+<a class="btn" id="reply" href="https://apps.apple.com/app/id6843282905" hidden></a>
+<button class="quiet" id="report" type="button" hidden></button>
+<script>
+(function(){
+  var API='https://fwwhejksltotobswykel.supabase.co/functions/v1/envelope';
+  var L={
+    en:{wait:'Fetching your envelope',forYou:'An envelope from {n}',tap:'Tap to open it',sealed:'Opens on {d}',sealedSub:'{n} sealed this one. Keep the link and come back then.',gone:'This envelope is gone',goneSub:'It was taken back, or its time ran out.',reply:'Write back on Pagehood',report:'Report this envelope',ask:'Report this envelope and close it?',thanks:'Thank you. We will look at it.',you:'for you',fail:'Could not reach the post office. Try again in a moment.',opened:'From {n}'},
+    tr:{wait:'Zarfın getiriliyor',forYou:'{n} sana bir zarf gönderdi',tap:'Açmak için dokun',sealed:'{d} günü açılacak',sealedSub:'{n} bu zarfı mühürledi. Linki sakla, o gün yine gel.',gone:'Bu zarf artık yok',goneSub:'Geri alınmış ya da süresi dolmuş.',reply:'Pagehood’da cevap yaz',report:'Bu zarfı bildir',ask:'Zarfı bildirip kapatalım mı?',thanks:'Teşekkürler. İnceleyeceğiz.',you:'sana',fail:'Postaneye ulaşılamadı. Birazdan yeniden dene.',opened:'{n} gönderdi'}
+  };
+  var lang=(navigator.language||'en').slice(0,2); var T=L[lang]||L.en; document.documentElement.lang=L[lang]?lang:'en';
+  var $=function(i){return document.getElementById(i)};
+  var token=new URLSearchParams(location.search).get('t')||'';
+  function say(t,s){$('title').textContent=t;$('sub').textContent=s||''}
+  function call(extra){var b={token:token};for(var k in extra)b[k]=extra[k];return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function gone(sub){$('stage').hidden=true;$('note').hidden=true;$('report').hidden=true;say(T.gone,sub||T.goneSub)}
+  say(T.wait);
+  $('reply').textContent=T.reply;$('report').textContent=T.report;
+  call().then(function(d){
+    if(d.state==='gone')return gone();
+    var day=new Date(d.opensAt).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+    var short=new Date(d.opensAt).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+    $('stamp').src='stamps/'+d.stamp+'.png';$('mark').textContent=short;$('to').textContent=T.you;
+    $('stage').hidden=false;$('reply').hidden=false;
+    if(d.state==='sealed'){say(T.sealed.replace('{d}',day),T.sealedSub.replace('{n}',d.from));$('env').disabled=true;return}
+    say(T.forYou.replace('{n}',d.from),T.tap);
+    $('env').setAttribute('aria-label',T.tap);
+    var img=new Image();img.src=d.image;
+    $('env').addEventListener('click',function(){
+      $('stage').classList.add('open');
+      setTimeout(function(){
+        $('page').src=d.image;$('page').alt=T.opened.replace('{n}',d.from);$('stage').classList.add('shown');
+        requestAnimationFrame(function(){requestAnimationFrame(function(){$('letter').classList.add('in')})});
+        say(T.opened.replace('{n}',d.from),'');
+        if(d.note){$('note').textContent=d.note;$('note').hidden=false}
+        $('report').hidden=false;
+      },750);
+    },{once:true});
+    $('report').addEventListener('click',function(){if(confirm(T.ask))call({report:true}).then(function(){gone(T.thanks)}).catch(function(){say(T.fail)})});
+  }).catch(function(){say(T.fail)});
+})();
+</script>
+</body>
+</html>
